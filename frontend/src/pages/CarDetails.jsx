@@ -1,12 +1,18 @@
-import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import API from "../services/api";
-import { FaGasPump, FaCogs, FaCalendarAlt, FaRoad } from "react-icons/fa";
+import {
+  FaGasPump,
+  FaCogs,
+  FaCalendarAlt,
+  FaRoad,
+  FaHeart,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaCar,
+} from "react-icons/fa";
 
 const CarDetails = () => {
   const { id } = useParams();
 
-  // Temporary static data
   const car = {
     id,
     name: "BMW M4 Competition",
@@ -21,151 +27,226 @@ const CarDetails = () => {
     image:
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200",
     description:
-      "The BMW M4 Competition delivers outstanding performance, luxury, and advanced technology. Perfect for drivers who demand both speed and comfort.",
+      "The BMW M4 Competition delivers outstanding performance, luxury, and cutting-edge technology. Designed for enthusiasts who demand speed, comfort, and prestige.",
   };
 
-// const { id } = useParams();
-// const [car, setCar] = useState(null);
-
-// useEffect(() => {
-//   const fetchCar = async () => {
-//     try {
-//       const { data } = await API.get(`/cars/${id}`);
-//       setCar(data);
-//     } catch (error) {
-//       console.log(error);
-//     }
-//   };
-
-//   fetchCar();
-// }, [id]);
-
-if (!car) return <p>Loading...</p>;
-
   return (
-    <section className="bg-slate-100 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-6">
+    <div className="bg-light py-5">
+      <div className="container">
 
-        {/* Main Grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="row g-5">
 
-          {/* Left Side */}
-          <div className="lg:col-span-2">
+          {/* LEFT CONTENT */}
+          <div className="col-lg-8">
 
-            {/* Main Image */}
-            <div className="bg-white rounded-2xl shadow overflow-hidden">
+            {/* Car Image */}
+            <div className="card border-0 shadow-lg overflow-hidden">
               <img
                 src={car.image}
                 alt={car.name}
-                className="w-full h-[500px] object-cover"
+                className="img-fluid"
+                style={{
+                  height: "500px",
+                  objectFit: "cover",
+                }}
               />
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-2xl shadow p-6 mt-8">
+            <div className="card border-0 shadow-lg mt-4">
+              <div className="card-body p-4">
 
-              <h2 className="text-2xl font-bold mb-4">
-                Vehicle Description
-              </h2>
+                <h3 className="fw-bold mb-4">
+                  Vehicle Description
+                </h3>
 
-              <p className="text-gray-600 leading-7">
-                {car.description}
-              </p>
+                <p className="text-muted fs-5">
+                  {car.description}
+                </p>
 
+              </div>
             </div>
 
             {/* Specifications */}
-            <div className="bg-white rounded-2xl shadow p-6 mt-8">
+            <div className="card border-0 shadow-lg mt-4">
+              <div className="card-body p-4">
 
-              <h2 className="text-2xl font-bold mb-6">
-                Specifications
-              </h2>
+                <h3 className="fw-bold mb-4">
+                  Vehicle Specifications
+                </h3>
 
-              <div className="grid md:grid-cols-2 gap-4">
+                <div className="row g-3">
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Engine:</strong> {car.engine}
-                </div>
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Engine</strong>
+                      <p>{car.engine}</p>
+                    </div>
+                  </div>
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Color:</strong> {car.color}
-                </div>
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Color</strong>
+                      <p>{car.color}</p>
+                    </div>
+                  </div>
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Fuel:</strong> {car.fuel}
-                </div>
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Fuel Type</strong>
+                      <p>{car.fuel}</p>
+                    </div>
+                  </div>
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Transmission:</strong> {car.transmission}
-                </div>
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Transmission</strong>
+                      <p>{car.transmission}</p>
+                    </div>
+                  </div>
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Year:</strong> {car.year}
-                </div>
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Year</strong>
+                      <p>{car.year}</p>
+                    </div>
+                  </div>
 
-                <div className="border p-4 rounded-lg">
-                  <strong>Mileage:</strong> {car.mileage}
+                  <div className="col-md-6">
+                    <div className="spec-box">
+                      <strong>Mileage</strong>
+                      <p>{car.mileage}</p>
+                    </div>
+                  </div>
+
                 </div>
 
               </div>
-
             </div>
 
           </div>
 
-          {/* Right Sidebar */}
-          <div>
+          {/* RIGHT SIDEBAR */}
+          <div className="col-lg-4">
 
-            <div className="bg-white rounded-2xl shadow p-6 sticky top-24">
+            <div
+              className="card border-0 shadow-lg sticky-top"
+              style={{ top: "100px" }}
+            >
+              <div className="card-body p-4">
 
-              <h1 className="text-3xl font-bold">
-                {car.name}
-              </h1>
+                <span className="badge bg-danger fs-6 mb-3">
+                  Premium Vehicle
+                </span>
 
-              <h2 className="text-red-600 text-4xl font-bold mt-4">
-                ${car.price.toLocaleString()}
-              </h2>
+                <h2 className="fw-bold">
+                  {car.name}
+                </h2>
 
-              <div className="space-y-4 mt-6">
+                <h1 className="text-danger fw-bold my-4">
+                  ${car.price.toLocaleString()}
+                </h1>
 
-                <div className="flex items-center gap-3">
-                  <FaCalendarAlt />
+                <hr />
+
+                <div className="d-flex mb-3">
+                  <FaCalendarAlt
+                    className="text-danger me-3 mt-1"
+                    size={20}
+                  />
                   <span>{car.year}</span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <FaRoad />
+                <div className="d-flex mb-3">
+                  <FaRoad
+                    className="text-danger me-3 mt-1"
+                    size={20}
+                  />
                   <span>{car.mileage}</span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <FaGasPump />
+                <div className="d-flex mb-3">
+                  <FaGasPump
+                    className="text-danger me-3 mt-1"
+                    size={20}
+                  />
                   <span>{car.fuel}</span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <FaCogs />
+                <div className="d-flex mb-3">
+                  <FaCogs
+                    className="text-danger me-3 mt-1"
+                    size={20}
+                  />
                   <span>{car.transmission}</span>
                 </div>
 
+                <div className="d-flex mb-4">
+                  <FaMapMarkerAlt
+                    className="text-danger me-3 mt-1"
+                    size={20}
+                  />
+                  <span>{car.location}</span>
+                </div>
+
+                <button className="btn btn-danger btn-lg w-100 mb-3">
+                  <FaCar className="me-2" />
+                  Book Test Drive
+                </button>
+
+                <button className="btn btn-outline-dark btn-lg w-100">
+                  <FaHeart className="me-2" />
+                  Add To Wishlist
+                </button>
+
+                <hr className="my-4" />
+
+                {/* Dealer Card */}
+                <div className="bg-light rounded p-3">
+
+                  <h5 className="fw-bold">
+                    Dealer Information
+                  </h5>
+
+                  <p className="text-muted mb-2">
+                    AutoHub Motors
+                  </p>
+
+                  <button className="btn btn-success w-100">
+                    <FaPhone className="me-2" />
+                    Contact Dealer
+                  </button>
+
+                </div>
+
               </div>
-
-              <button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg mt-8">
-                Book Test Drive
-              </button>
-
-              <button className="w-full border border-slate-900 py-3 rounded-lg mt-4 hover:bg-slate-900 hover:text-white transition">
-                Add To Wishlist
-              </button>
-
             </div>
 
           </div>
 
         </div>
 
+        {/* Financing Section */}
+        <div className="card border-0 shadow-lg mt-5">
+          <div className="card-body p-5 text-center">
+
+            <h3 className="fw-bold mb-3">
+              Financing Available
+            </h3>
+
+            <p className="text-muted">
+              Flexible financing plans are available for qualified buyers.
+            </p>
+
+            <button className="btn btn-dark px-5">
+              Apply For Financing
+            </button>
+
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
   );
 };
 

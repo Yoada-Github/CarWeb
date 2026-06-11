@@ -7,71 +7,64 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Cars", path: "/car" },
+    { name: "Cars", path: "/cars" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];
 
   return (
-    <nav className="bg-slate-950 text-white fixed top-0 w-full z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <Link
-          to="/"
-          className="text-2xl font-bold text-red-500"
-        >
+    <nav className="navbar navbar-expand-md navbar-dark bg-dark fixed-top shadow">
+
+      <div className="container">
+
+        {/* BRAND */}
+        <Link className="navbar-brand fw-bold text-danger fs-3" to="/">
           AutoHub
         </Link>
 
-        <div className="hidden md:flex gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className="hover:text-red-500 transition"
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
-
-        <div className="hidden md:flex gap-4">
-          <Link
-            to="/login"
-            className="border px-4 py-2 rounded-lg"
-          >
-            Login
-          </Link>
-
-          <Link
-            to="/signup"
-            className="bg-red-600 px-4 py-2 rounded-lg"
-          >
-            Register
-            
-          </Link>
-        </div>
-
+        {/* MOBILE TOGGLE */}
         <button
+          className="navbar-toggler border-0"
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden"
         >
-          {isOpen ? <X /> : <Menu />}
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
-      </div>
 
-      {isOpen && (
-        <div className="md:hidden bg-slate-900 px-6 py-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className="block py-3"
-            >
-              {link.name}
+        {/* NAV LINKS */}
+        <div className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}>
+
+          <ul className="navbar-nav mx-auto mb-2 mb-md-0 gap-md-3">
+
+            {navLinks.map((link) => (
+              <li className="nav-item" key={link.name}>
+                <Link
+                  className="nav-link text-white hover-red"
+                  to={link.path}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+
+          </ul>
+
+          {/* AUTH BUTTONS */}
+          <div className="d-flex gap-2">
+
+            <Link to="/login" className="btn btn-outline-light px-3">
+              Login
             </Link>
-          ))}
+
+            <Link to="/signup" className="btn btn-danger px-3">
+              Register
+            </Link>
+
+          </div>
+
         </div>
-      )}
+
+      </div>
     </nav>
   );
 };

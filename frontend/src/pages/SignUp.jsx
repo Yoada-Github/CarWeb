@@ -26,214 +26,216 @@ const SignUp = () => {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (formData.password !== formData.confirmPassword) {
-    alert("Passwords do not match");
-    return;
-  }
+    if (formData.password !== formData.confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
 
-  try {
-    const { data } = await registerUser({
-      name: formData.name,
-      email: formData.email,
-      password: formData.password,
-    });
+    try {
+      const { data } = await registerUser({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+      });
 
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data));
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data));
 
-    alert("Account created successfully");
+      alert("Account created successfully");
 
-    window.location.href = "/dashboard";
-
-  } catch (error) {
-    console.log(error);
-    alert(error.response?.data?.message || "Signup failed");
-  }
-};
+      window.location.href = "/dashboard";
+    } catch (error) {
+      console.log(error);
+      alert(error.response?.data?.message || "Signup failed");
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-6 py-12">
-      <div className="max-w-6xl w-full bg-white rounded-3xl shadow-xl overflow-hidden">
+    <div className="container-fluid min-vh-100 d-flex align-items-center bg-light">
 
-        <div className="grid md:grid-cols-2">
+      <div
+        className="row w-100 shadow-lg rounded overflow-hidden mx-auto"
+        style={{ maxWidth: "1100px" }}
+      >
 
-          {/* Left Side */}
-          <div className="bg-slate-900 text-white p-10 flex flex-col justify-center">
+        {/* LEFT SIDE */}
+        <div
+          className="col-md-6 text-white p-5 d-flex flex-column justify-content-center"
+          style={{
+            background:
+              "linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
 
-            <div className="flex items-center gap-3 mb-6">
-              <FaCar size={40} className="text-red-500" />
-              <h1 className="text-3xl font-bold">
-                AutoHub
-              </h1>
+          <div className="d-flex align-items-center mb-4">
+            <FaCar size={40} className="text-danger me-2" />
+            <h2 className="fw-bold mb-0">AutoHub</h2>
+          </div>
+
+          <h1 className="fw-bold mb-3">
+            Join AutoHub
+          </h1>
+
+          <p className="text-light opacity-75">
+            Create your account to save favorite cars, book test drives,
+            and manage your vehicle history.
+          </p>
+
+          <img
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
+            alt="car"
+            className="img-fluid rounded mt-4 shadow"
+          />
+
+        </div>
+
+        {/* RIGHT SIDE */}
+        <div className="col-md-6 p-5 bg-white">
+
+          <h2 className="fw-bold mb-2">
+            Create Account
+          </h2>
+
+          <p className="text-muted mb-4">
+            Fill in your details to get started
+          </p>
+
+          <form onSubmit={handleSubmit}>
+
+            {/* NAME */}
+            <div className="mb-3">
+              <label className="form-label">Full Name</label>
+
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <FaUser />
+                </span>
+
+                <input
+                  type="text"
+                  name="name"
+                  className="form-control"
+                  placeholder="Enter full name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
             </div>
 
-            <h2 className="text-4xl font-bold mb-4">
-              Join AutoHub
-            </h2>
+            {/* EMAIL */}
+            <div className="mb-3">
+              <label className="form-label">Email</label>
 
-            <p className="text-gray-300">
-              Create an account to save vehicles,
-              schedule test drives, and manage your profile.
-            </p>
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <FaEnvelope />
+                </span>
 
-            <img
-              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
-              alt="Sports Car"
-              className="rounded-2xl mt-8"
-            />
-
-          </div>
-
-          {/* Right Side */}
-          <div className="p-10">
-
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">
-              Create Account
-            </h2>
-
-            <p className="text-gray-500 mb-8">
-              Register to get started
-            </p>
-
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5"
-            >
-
-              {/* Full Name */}
-              <div>
-                <label className="block mb-2 font-medium">
-                  Full Name
-                </label>
-
-                <div className="relative">
-                  <FaUser className="absolute top-4 left-4 text-gray-400" />
-
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter full name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full border rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    required
-                  />
-                </div>
+                <input
+                  type="email"
+                  name="email"
+                  className="form-control"
+                  placeholder="Enter email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
               </div>
+            </div>
 
-              {/* Email */}
-              <div>
-                <label className="block mb-2 font-medium">
-                  Email Address
-                </label>
+            {/* PHONE */}
+            <div className="mb-3">
+              <label className="form-label">Phone</label>
 
-                <div className="relative">
-                  <FaEnvelope className="absolute top-4 left-4 text-gray-400" />
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <FaPhone />
+                </span>
 
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full border rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    required
-                  />
-                </div>
+                <input
+                  type="tel"
+                  name="phone"
+                  className="form-control"
+                  placeholder="Enter phone number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                />
               </div>
+            </div>
 
-              {/* Phone */}
-              <div>
-                <label className="block mb-2 font-medium">
-                  Phone Number
-                </label>
+            {/* PASSWORD */}
+            <div className="mb-3">
+              <label className="form-label">Password</label>
 
-                <div className="relative">
-                  <FaPhone className="absolute top-4 left-4 text-gray-400" />
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <FaLock />
+                </span>
 
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Enter phone number"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full border rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    required
-                  />
-                </div>
+                <input
+                  type="password"
+                  name="password"
+                  className="form-control"
+                  placeholder="Enter password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
               </div>
+            </div>
 
-              {/* Password */}
-              <div>
-                <label className="block mb-2 font-medium">
-                  Password
-                </label>
+            {/* CONFIRM PASSWORD */}
+            <div className="mb-3">
+              <label className="form-label">Confirm Password</label>
 
-                <div className="relative">
-                  <FaLock className="absolute top-4 left-4 text-gray-400" />
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <FaLock />
+                </span>
 
-                  <input
-                    type="password"
-                    name="password"
-                    placeholder="Enter password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    className="w-full border rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    required
-                  />
-                </div>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  className="form-control"
+                  placeholder="Confirm password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  required
+                />
               </div>
+            </div>
 
-              {/* Confirm Password */}
-              <div>
-                <label className="block mb-2 font-medium">
-                  Confirm Password
-                </label>
-
-                <div className="relative">
-                  <FaLock className="absolute top-4 left-4 text-gray-400" />
-
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    placeholder="Confirm password"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    className="w-full border rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Terms */}
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" required />
+            {/* TERMS */}
+            <div className="form-check mb-4">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                required
+              />
+              <label className="form-check-label">
                 I agree to the Terms & Conditions
               </label>
+            </div>
 
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold"
-              >
-                Create Account
-              </button>
+            {/* BUTTON */}
+            <button className="btn btn-danger w-100 py-2 fw-semibold">
+              Create Account
+            </button>
 
-            </form>
+          </form>
 
-            <p className="mt-6 text-center text-gray-600">
-              Already have an account?{" "}
-              <Link
-                to="/login"
-                className="text-red-600 font-semibold"
-              >
-                Login
-              </Link>
-            </p>
-
-          </div>
+          <p className="text-center mt-4 text-muted">
+            Already have an account?{" "}
+            <Link to="/login" className="text-danger fw-bold">
+              Login
+            </Link>
+          </p>
 
         </div>
 

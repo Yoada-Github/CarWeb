@@ -1,19 +1,44 @@
 import Booking from "../models/Booking.js";
 
-export const createBooking = async (req, res) => {
-  const booking = await Booking.create({
-    user: req.user.id,
-    car: req.body.carId,
-    date: req.body.date,
-  });
+// Create Booking
+const createBooking = async (req, res) => {
+  try {
+    const booking = await Booking.create({
+      user: req.user.id,
+      car: req.body.carId,
+      date: req.body.date,
+    });
 
-  res.json(booking);
+    res.status(201).json({
+      success: true,
+      booking,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
 
-export const getBookings = async (req, res) => {
-  const bookings = await Booking.find()
-    .populate("user")
-    .populate("car");
+// Get All Bookings
+const getBookings = async (req, res) => {
+  try {
+    const bookings = await Booking.find()
+      .populate("user")
+      .populate("car");
 
-  res.json(bookings);
+    res.status(200).json({
+      success: true,
+      bookings,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
+
+// Export all controllers at the bottom
+export {createBooking,getBookings,};

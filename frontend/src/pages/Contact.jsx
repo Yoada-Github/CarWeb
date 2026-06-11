@@ -1,5 +1,11 @@
 import { useState } from "react";
-import {  FaPhone,  FaEnvelope,  FaMapMarkerAlt,  FaPaperPlane,} from "react-icons/fa";
+import {
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+  FaClock,
+} from "react-icons/fa";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -18,129 +24,211 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     console.log(formData);
-
-    // Future API call:
-    // axios.post("/api/contact", formData)
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 py-12">
-      <div className="max-w-7xl mx-auto px-6">
+    <>
+      {/* Hero Section */}
+      <section
+        className="text-white text-center py-5"
+        style={{
+          background:
+            "linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          minHeight: "400px",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        <div className="container">
+          <h1 className="display-3 fw-bold">
+            Contact AutoHub
+          </h1>
 
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold">Contact Us</h1>
-          <p className="text-gray-600 mt-2">
-            We are here to help you find your dream car
+          <p className="lead mt-3">
+            Our team is ready to help you find your next vehicle.
+          </p>
+        </div>
+      </section>
+
+      <div className="container py-5">
+
+        <div className="text-center mb-5">
+          <h2 className="fw-bold">
+            Get In Touch
+          </h2>
+
+          <p className="text-muted">
+            We'd love to hear from you.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="row g-5">
 
-          {/* Contact Info */}
-          <div className="space-y-6">
+          {/* Contact Information */}
+          <div className="col-lg-5">
 
-            <div className="bg-white p-6 rounded-2xl shadow flex items-center gap-4">
-              <FaPhone className="text-red-600 text-2xl" />
-              <div>
-                <h3 className="font-bold">Phone</h3>
-                <p className="text-gray-600">+251 955 693 305</p>
+            <div className="card border-0 shadow-lg mb-4">
+              <div className="card-body p-4">
+
+                <div className="d-flex mb-4">
+                  <FaPhone
+                    size={25}
+                    className="text-danger me-3 mt-1"
+                  />
+
+                  <div>
+                    <h5>Phone</h5>
+                    <p className="text-muted mb-0">
+                      +251 955 693 305
+                    </p>
+                  </div>
+                </div>
+
+                <div className="d-flex mb-4">
+                  <FaEnvelope
+                    size={25}
+                    className="text-danger me-3 mt-1"
+                  />
+
+                  <div>
+                    <h5>Email</h5>
+                    <p className="text-muted mb-0">
+                      info@autohub.com
+                    </p>
+                  </div>
+                </div>
+
+                <div className="d-flex mb-4">
+                  <FaMapMarkerAlt
+                    size={25}
+                    className="text-danger me-3 mt-1"
+                  />
+
+                  <div>
+                    <h5>Location</h5>
+                    <p className="text-muted mb-0">
+                      Addis Ababa, Ethiopia
+                    </p>
+                  </div>
+                </div>
+
+                <div className="d-flex">
+                  <FaClock
+                    size={25}
+                    className="text-danger me-3 mt-1"
+                  />
+
+                  <div>
+                    <h5>Working Hours</h5>
+                    <p className="text-muted mb-0">
+                      Mon - Sat: 8:00 AM - 6:00 PM
+                    </p>
+                  </div>
+                </div>
+
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow flex items-center gap-4">
-              <FaEnvelope className="text-red-600 text-2xl" />
-              <div>
-                <h3 className="font-bold">Email</h3>
-                <p className="text-gray-600">info@autohub.com</p>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl shadow flex items-center gap-4">
-              <FaMapMarkerAlt className="text-red-600 text-2xl" />
-              <div>
-                <h3 className="font-bold">Location</h3>
-                <p className="text-gray-600">Addis Ababa, Ethiopia</p>
-              </div>
-            </div>
-
-            {/* Map Placeholder */}
-            <div className="bg-white rounded-2xl shadow p-6 h-64 flex items-center justify-center text-gray-500">
-              Google Map Coming Here
+            {/* Google Map */}
+            <div className="card border-0 shadow-lg overflow-hidden">
+              <iframe
+                title="location"
+                src="https://maps.google.com/maps?q=Addis%20Ababa&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="350"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+              />
             </div>
 
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white p-8 rounded-2xl shadow">
+          <div className="col-lg-7">
 
-            <h2 className="text-2xl font-bold mb-6">
-              Send Message
-            </h2>
+            <div className="card border-0 shadow-lg">
+              <div className="card-body p-5">
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+                <h3 className="fw-bold mb-4">
+                  Send Us a Message
+                </h3>
 
-              {/* Name */}
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full border p-3 rounded-lg"
-                required
-              />
+                <form onSubmit={handleSubmit}>
 
-              {/* Email */}
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border p-3 rounded-lg"
-                required
-              />
+                  <div className="row">
 
-              {/* Subject */}
-              <input
-                type="text"
-                name="subject"
-                placeholder="Subject"
-                value={formData.subject}
-                onChange={handleChange}
-                className="w-full border p-3 rounded-lg"
-              />
+                    <div className="col-md-6 mb-3">
+                      <input
+                        type="text"
+                        name="name"
+                        className="form-control form-control-lg"
+                        placeholder="Full Name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
 
-              {/* Message */}
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                rows="5"
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full border p-3 rounded-lg"
-                required
-              />
+                    <div className="col-md-6 mb-3">
+                      <input
+                        type="email"
+                        name="email"
+                        className="form-control form-control-lg"
+                        placeholder="Email Address"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg flex items-center justify-center gap-2"
-              >
-                <FaPaperPlane />
-                Send Message
-              </button>
+                  </div>
 
-            </form>
+                  <div className="mb-3">
+                    <input
+                      type="text"
+                      name="subject"
+                      className="form-control form-control-lg"
+                      placeholder="Subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <textarea
+                      rows="6"
+                      name="message"
+                      className="form-control form-control-lg"
+                      placeholder="Write your message..."
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="btn btn-danger btn-lg px-5"
+                  >
+                    <FaPaperPlane className="me-2" />
+                    Send Message
+                  </button>
+
+                </form>
+
+              </div>
+            </div>
 
           </div>
 
         </div>
+
       </div>
-    </div>
+    </>
   );
 };
 

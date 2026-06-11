@@ -3,88 +3,97 @@ import heroCar from "../assets/react.svg";
 
 const Hero = () => {
   return (
-    <section className="bg-slate-950 text-white min-h-screen flex items-center pt-20">
-      <div className="max-w-7xl mx-auto px-6 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          
-          {/* Left Side */}
-          <div>
-            <span className="bg-red-600 px-4 py-2 rounded-full text-sm font-medium">
+    <section className="bg-dark text-white py-5" style={{ minHeight: "100vh" }}>
+
+      <div className="container py-5">
+
+        <div className="row align-items-center g-5">
+
+          {/* LEFT SIDE */}
+          <div className="col-lg-6">
+
+            {/* Badge */}
+            <span className="badge bg-danger px-3 py-2 mb-3">
               Premium Car Marketplace
             </span>
 
-            <h1 className="text-5xl md:text-6xl font-bold leading-tight mt-6">
-              Find Your
-              <span className="text-red-500"> Dream Car </span>
+            {/* TITLE */}
+            <h1 className="display-4 fw-bold">
+              Find Your{" "}
+              <span className="text-danger">Dream Car</span>{" "}
               Today
             </h1>
 
-            <p className="text-gray-300 mt-6 text-lg">
+            {/* DESCRIPTION */}
+            <p className="text-secondary mt-3 fs-5">
               Browse hundreds of verified vehicles from trusted dealers.
-              Compare prices, schedule test drives, and drive away with confidence.
+              Compare prices, schedule test drives, and drive with confidence.
             </p>
 
-            <div className="flex flex-wrap gap-4 mt-8">
-              <Link
-                to="/cars"
-                className="bg-red-600 hover:bg-red-700 px-8 py-3 rounded-lg font-semibold transition"
-              >
+            {/* BUTTONS */}
+            <div className="d-flex flex-wrap gap-3 mt-4">
+
+              <Link to="/cars" className="btn btn-danger px-4 py-2">
                 Explore Cars
               </Link>
 
-              <Link
-                to="/contact"
-                className="border border-gray-600 hover:border-white px-8 py-3 rounded-lg font-semibold transition"
-              >
+              <Link to="/contact" className="btn btn-outline-light px-4 py-2">
                 Contact Us
               </Link>
+
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-12">
-              <div>
-                <h2 className="text-3xl font-bold text-red-500">500+</h2>
-                <p className="text-gray-400">Cars Available</p>
+            {/* STATS */}
+            <div className="row text-center mt-5">
+
+              <div className="col-4">
+                <h3 className="text-danger fw-bold">500+</h3>
+                <small className="text-secondary">Cars</small>
               </div>
 
-              <div>
-                <h2 className="text-3xl font-bold text-red-500">1000+</h2>
-                <p className="text-gray-400">Happy Customers</p>
+              <div className="col-4">
+                <h3 className="text-danger fw-bold">1000+</h3>
+                <small className="text-secondary">Customers</small>
               </div>
 
-              <div>
-                <h2 className="text-3xl font-bold text-red-500">10+</h2>
-                <p className="text-gray-400">Years Experience</p>
+              <div className="col-4">
+                <h3 className="text-danger fw-bold">10+</h3>
+                <small className="text-secondary">Years</small>
               </div>
+
             </div>
+
           </div>
 
-          {/* Right Side */}
-          <div className="relative">
+          {/* RIGHT SIDE */}
+          <div className="col-lg-6 text-center position-relative">
+
+            {/* CAR IMAGE */}
             <img
               src={heroCar}
               alt="Luxury Car"
-              className="w-full object-contain"
+              className="img-fluid"
+              style={{ maxHeight: "450px", objectFit: "contain" }}
             />
 
-            {/* Floating Card */}
-            <div className="absolute bottom-6 left-6 bg-white text-black p-5 rounded-xl shadow-lg">
-              <h3 className="font-bold text-lg">
-                BMW M4 Competition
-              </h3>
-
-              <p className="text-gray-600">
-                Starting from
-              </p>
-
-              <h2 className="text-red-600 font-bold text-2xl">
+            {/* FLOATING CARD */}
+            <div
+              className="position-absolute bg-white text-dark p-3 rounded shadow"
+              style={{ bottom: "20px", left: "20px", maxWidth: "220px" }}
+            >
+              <h6 className="fw-bold mb-1">BMW M4 Competition</h6>
+              <small className="text-muted">Starting from</small>
+              <h5 className="text-danger fw-bold mb-0">
                 $78,500
-              </h2>
+              </h5>
             </div>
+
           </div>
 
         </div>
+
       </div>
+
     </section>
   );
 };

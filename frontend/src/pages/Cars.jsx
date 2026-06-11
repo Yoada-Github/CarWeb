@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import API from "../services/api";
+import { useState } from "react";
 import CarCard from "../components/CarCard";
 
 const Cars = () => {
@@ -50,115 +49,110 @@ const Cars = () => {
     },
   ]);
 
-// const [cars, setCars] = useState([]);
-
-// useEffect(() => {
-//   const fetchCars = async () => {
-//     try {
-//       const { data } = await API.get("/cars");
-//       setCars(data);
-//     } catch (error) {
-//       console.log(error);
-//     }
-//   };
-
-//   fetchCars();
-// }, []);
   return (
-    <section className="bg-slate-100 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-6">
+    <div className="container py-5 mt-5">
 
-        {/* Page Header */}
-        <div className="mb-10">
-          <h1 className="text-4xl font-bold text-slate-900">
-            Available Cars
-          </h1>
+      {/* HEADER */}
+      <div className="text-center mb-5">
+        <h1 className="fw-bold">Available Cars</h1>
+        <p className="text-muted">
+          Browse our premium collection of vehicles
+        </p>
+      </div>
 
-          <p className="text-gray-600 mt-2">
-            Browse our collection of premium vehicles.
-          </p>
-        </div>
+      <div className="row">
 
-        <div className="grid lg:grid-cols-4 gap-8">
+        {/* FILTER SIDEBAR */}
+        <div className="col-lg-3 mb-4">
 
-          {/* Filters */}
-          <div className="bg-white p-6 rounded-xl shadow h-fit">
+          <div className="card border-0 shadow-sm p-3">
 
-            <h2 className="text-xl font-bold mb-6">
-              Filters
-            </h2>
+            <h5 className="fw-bold mb-3">Filters</h5>
 
-            <div className="space-y-4">
-
-              <select className="w-full border p-3 rounded-lg">
+            <div className="mb-3">
+              <label className="form-label">Brand</label>
+              <select className="form-select">
                 <option>All Brands</option>
                 <option>BMW</option>
                 <option>Mercedes</option>
                 <option>Audi</option>
                 <option>Toyota</option>
               </select>
+            </div>
 
-              <select className="w-full border p-3 rounded-lg">
-                <option>Price Range</option>
+            <div className="mb-3">
+              <label className="form-label">Price</label>
+              <select className="form-select">
+                <option>All Prices</option>
                 <option>Under $20,000</option>
                 <option>$20,000 - $50,000</option>
                 <option>$50,000+</option>
               </select>
+            </div>
 
-              <select className="w-full border p-3 rounded-lg">
-                <option>Fuel Type</option>
+            <div className="mb-3">
+              <label className="form-label">Fuel</label>
+              <select className="form-select">
+                <option>All</option>
                 <option>Petrol</option>
                 <option>Diesel</option>
                 <option>Hybrid</option>
                 <option>Electric</option>
               </select>
+            </div>
 
-              <select className="w-full border p-3 rounded-lg">
-                <option>Transmission</option>
+            <div className="mb-3">
+              <label className="form-label">Transmission</label>
+              <select className="form-select">
+                <option>All</option>
                 <option>Automatic</option>
                 <option>Manual</option>
               </select>
-
-              <button className="bg-red-600 hover:bg-red-700 text-white w-full py-3 rounded-lg">
-                Apply Filters
-              </button>
-
             </div>
+
+            <button className="btn btn-danger w-100">
+              Apply Filters
+            </button>
 
           </div>
 
-          {/* Cars Grid */}
-          <div className="lg:col-span-3">
+        </div>
 
-            <div className="flex justify-between items-center mb-6">
+        {/* CARS GRID */}
+        <div className="col-lg-9">
 
-              <h2 className="text-2xl font-bold">
-                Featured Inventory
-              </h2>
+          {/* TOP BAR */}
+          <div className="d-flex justify-content-between align-items-center mb-3">
 
-              <select className="border p-2 rounded-lg">
-                <option>Sort By</option>
-                <option>Price Low to High</option>
-                <option>Price High to Low</option>
-                <option>Newest</option>
-              </select>
+            <h4 className="fw-bold mb-0">
+              Featured Inventory
+            </h4>
 
-            </div>
+            <select className="form-select w-auto">
+              <option>Sort By</option>
+              <option>Price Low to High</option>
+              <option>Price High to Low</option>
+              <option>Newest</option>
+            </select>
 
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          </div>
 
-              {cars.map((car) => (
-                <CarCard key={car.id} car={car} />
-              ))}
+          {/* CAR LIST */}
+          <div className="row g-4">
 
-            </div>
+            {cars.map((car) => (
+              <div className="col-md-6 col-xl-4" key={car.id}>
+                <CarCard car={car} />
+              </div>
+            ))}
 
           </div>
 
         </div>
 
       </div>
-    </section>
+
+    </div>
   );
 };
 

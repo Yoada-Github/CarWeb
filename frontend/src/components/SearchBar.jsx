@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
 
 const SearchBar = () => {
   const [filters, setFilters] = useState({
@@ -19,26 +18,30 @@ const SearchBar = () => {
   const handleSearch = () => {
     console.log(filters);
 
-    // Later:
+    // Future:
     // navigate(`/cars?brand=${filters.brand}&price=${filters.price}`)
   };
 
   return (
-    <section className="relative -mt-20 z-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
+    <div className="container">
 
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">
-            Find Your Perfect Car
-          </h2>
+      <div className="card border-0 shadow-lg p-4 search-card">
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* TITLE */}
+        <h4 className="fw-bold mb-4">
+          Find Your Perfect Car
+        </h4>
 
-            {/* Brand */}
+        {/* FILTER GRID */}
+        <div className="row g-3">
+
+          {/* BRAND */}
+          <div className="col-md-6 col-lg-3">
+            <label className="form-label">Brand</label>
             <select
               name="brand"
+              className="form-select"
               onChange={handleChange}
-              className="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               <option value="">Select Brand</option>
               <option>Toyota</option>
@@ -48,12 +51,15 @@ const SearchBar = () => {
               <option>Ford</option>
               <option>Tesla</option>
             </select>
+          </div>
 
-            {/* Price */}
+          {/* PRICE */}
+          <div className="col-md-6 col-lg-3">
+            <label className="form-label">Price</label>
             <select
               name="price"
+              className="form-select"
               onChange={handleChange}
-              className="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               <option value="">Price Range</option>
               <option>Under $20,000</option>
@@ -61,12 +67,15 @@ const SearchBar = () => {
               <option>$40,000 - $60,000</option>
               <option>$60,000+</option>
             </select>
+          </div>
 
-            {/* Fuel */}
+          {/* FUEL */}
+          <div className="col-md-6 col-lg-3">
+            <label className="form-label">Fuel</label>
             <select
               name="fuel"
+              className="form-select"
               onChange={handleChange}
-              className="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               <option value="">Fuel Type</option>
               <option>Petrol</option>
@@ -74,31 +83,39 @@ const SearchBar = () => {
               <option>Hybrid</option>
               <option>Electric</option>
             </select>
+          </div>
 
-            {/* Transmission */}
+          {/* TRANSMISSION */}
+          <div className="col-md-6 col-lg-3">
+            <label className="form-label">Transmission</label>
             <select
               name="transmission"
+              className="form-select"
               onChange={handleChange}
-              className="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               <option value="">Transmission</option>
               <option>Automatic</option>
               <option>Manual</option>
             </select>
-
-            {/* Search Button */}
-            <button
-              onClick={handleSearch}
-              className="bg-red-600 hover:bg-red-700 text-white rounded-lg px-6 py-3 flex items-center justify-center gap-2 transition"
-            >
-              <Search size={20} />
-              Search
-            </button>
-
           </div>
+
         </div>
+
+        {/* SEARCH BUTTON */}
+        <div className="text-center mt-4">
+
+          <button
+            onClick={handleSearch}
+            className="btn btn-danger px-5 py-2"
+          >
+            Search Cars
+          </button>
+
+        </div>
+
       </div>
-    </section>
+
+    </div>
   );
 };
 

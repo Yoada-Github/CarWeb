@@ -2,36 +2,55 @@ import { Link } from "react-router-dom";
 
 const CarCard = ({ car }) => {
   return (
-    <div className="bg-white rounded-2xl shadow hover:shadow-xl transition overflow-hidden">
+    <div className="card border-0 shadow-sm h-100 car-card">
 
-      <img
-        src={car.image}
-        alt={car.name}
-        className="h-56 w-full object-cover"
-      />
+      {/* CAR IMAGE */}
+      <div className="overflow-hidden">
+        <img
+          src={car.image}
+          className="card-img-top car-img"
+          alt={car.name}
+        />
+      </div>
 
-      <div className="p-5">
+      {/* CARD BODY */}
+      <div className="card-body d-flex flex-column">
 
-        <h3 className="text-xl font-bold">
+        {/* NAME */}
+        <h5 className="fw-bold mb-2">
           {car.name}
-        </h3>
+        </h5>
 
-        <p className="text-red-600 font-bold text-2xl mt-2">
+        {/* PRICE */}
+        <h4 className="text-danger fw-bold">
           ${car.price.toLocaleString()}
-        </p>
+        </h4>
 
-        <div className="grid grid-cols-2 gap-2 text-gray-600 mt-4">
+        {/* DETAILS */}
+        <div className="row text-muted small mt-3">
 
-          <span>Year: {car.year}</span>
-          <span>{car.fuel}</span>
-          <span>{car.brand}</span>
-          <span>{car.transmission}</span>
+          <div className="col-6 mb-1">
+            <strong>Year:</strong> {car.year}
+          </div>
+
+          <div className="col-6 mb-1">
+            {car.fuel}
+          </div>
+
+          <div className="col-6 mb-1">
+            {car.brand}
+          </div>
+
+          <div className="col-6 mb-1">
+            {car.transmission}
+          </div>
 
         </div>
 
+        {/* BUTTON */}
         <Link
           to={`/cars/${car.id}`}
-          className="block mt-5 bg-slate-900 hover:bg-red-600 text-white text-center py-3 rounded-lg"
+          className="btn btn-dark mt-auto w-100 mt-3 view-btn"
         >
           View Details
         </Link>

@@ -23,52 +23,23 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="container py-5">
+  <h2 className="text-center mb-4">Testimonials</h2>
 
-        <div className="text-center mb-16">
-          <span className="text-red-600 font-semibold uppercase">
-            Testimonials
-          </span>
+  <div className="row g-4">
 
-          <h2 className="text-4xl font-bold mt-3">
-            What Our Customers Say
-          </h2>
+    {testimonials.map((t, i) => (
+      <div className="col-md-4" key={i}>
+        <div className="card p-4 shadow-sm">
+          <p>"{t.review}"</p>
+          <h6 className="mt-3">{t.name}</h6>
+          <small className="text-muted">{t.role}</small>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-
-          {testimonials.map((item, index) => (
-            <div
-              key={index}
-              className="bg-slate-50 p-8 rounded-2xl shadow"
-            >
-              <div className="flex text-yellow-500 mb-4">
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-                <FaStar />
-              </div>
-
-              <p className="text-gray-600 mb-6">
-                "{item.review}"
-              </p>
-
-              <h3 className="font-bold text-lg">
-                {item.name}
-              </h3>
-
-              <span className="text-gray-500">
-                {item.role}
-              </span>
-            </div>
-          ))}
-
-        </div>
-
       </div>
-    </section>
+    ))}
+
+  </div>
+</section>
   );
 };
 

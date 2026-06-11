@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/auth.js";
 
-export const protect = async (req, res, next) => {
+const protect = async (req, res, next) => {
   let token = req.headers.authorization;
 
   if (token && token.startsWith("Bearer")) {
@@ -20,3 +20,5 @@ export const protect = async (req, res, next) => {
     res.status(401).json({ message: "No token" });
   }
 };
+
+export default protect;

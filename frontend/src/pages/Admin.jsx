@@ -1,64 +1,51 @@
-import {FaCar, FaUsers,FaDollarSign, FaCalendarCheck,FaEnvelope, FaCog,} from "react-icons/fa";
+import {
+  FaCar,
+  FaUsers,
+  FaDollarSign,
+  FaCalendarCheck,
+  FaEnvelope,
+  FaCog,
+} from "react-icons/fa";
 
 const Admin = () => {
   const cars = [
-    {
-      id: 1,
-      name: "BMW M4",
-      price: "$78,500",
-      status: "Active",
-    },
-    {
-      id: 2,
-      name: "Audi RS7",
-      price: "$87,000",
-      status: "Active",
-    },
-    {
-      id: 3,
-      name: "Mercedes AMG GT",
-      price: "$92,000",
-      status: "Pending",
-    },
+    { id: 1, name: "BMW M4", price: "$78,500", status: "Active" },
+    { id: 2, name: "Audi RS7", price: "$87,000", status: "Active" },
+    { id: 3, name: "Mercedes AMG GT", price: "$92,000", status: "Pending" },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="container-fluid bg-light min-vh-100">
 
-      <div className="flex">
+      <div className="row">
 
         {/* Sidebar */}
-        <div className="w-72 bg-slate-900 text-white min-h-screen p-6">
+        <div className="col-md-3 col-lg-2 bg-dark text-white p-4 min-vh-100">
 
-          <h2 className="text-3xl font-bold mb-10">
+          <h3 className="fw-bold mb-4 text-danger">
             Admin Panel
-          </h2>
+          </h3>
 
-          <div className="space-y-5">
+          <div className="d-flex flex-column gap-3">
 
-            <button className="flex items-center gap-3">
-              <FaCar />
-              Manage Cars
+            <button className="btn btn-outline-light text-start d-flex align-items-center gap-2">
+              <FaCar /> Manage Cars
             </button>
 
-            <button className="flex items-center gap-3">
-              <FaUsers />
-              Users
+            <button className="btn btn-outline-light text-start d-flex align-items-center gap-2">
+              <FaUsers /> Users
             </button>
 
-            <button className="flex items-center gap-3">
-              <FaCalendarCheck />
-              Bookings
+            <button className="btn btn-outline-light text-start d-flex align-items-center gap-2">
+              <FaCalendarCheck /> Bookings
             </button>
 
-            <button className="flex items-center gap-3">
-              <FaEnvelope />
-              Messages
+            <button className="btn btn-outline-light text-start d-flex align-items-center gap-2">
+              <FaEnvelope /> Messages
             </button>
 
-            <button className="flex items-center gap-3">
-              <FaCog />
-              Settings
+            <button className="btn btn-outline-light text-start d-flex align-items-center gap-2">
+              <FaCog /> Settings
             </button>
 
           </div>
@@ -66,96 +53,101 @@ const Admin = () => {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 p-8">
+        <div className="col-md-9 col-lg-10 p-4">
 
-          <h1 className="text-4xl font-bold mb-8">
+          <h1 className="fw-bold mb-4">
             Dashboard Overview
           </h1>
 
-          {/* Statistics */}
-          <div className="grid md:grid-cols-4 gap-6 mb-8">
+          {/* Stats */}
+          <div className="row g-4 mb-4">
 
-            <div className="bg-white p-6 rounded-2xl shadow">
-              <FaCar className="text-3xl text-red-600 mb-3" />
-              <h3>Total Cars</h3>
-              <p className="text-3xl font-bold">245</p>
+            <div className="col-md-6 col-lg-3">
+              <div className="card shadow-sm border-0 p-3">
+                <FaCar className="text-danger fs-2 mb-2" />
+                <h6>Total Cars</h6>
+                <h3 className="fw-bold">245</h3>
+              </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow">
-              <FaUsers className="text-3xl text-red-600 mb-3" />
-              <h3>Users</h3>
-              <p className="text-3xl font-bold">1,250</p>
+            <div className="col-md-6 col-lg-3">
+              <div className="card shadow-sm border-0 p-3">
+                <FaUsers className="text-danger fs-2 mb-2" />
+                <h6>Users</h6>
+                <h3 className="fw-bold">1,250</h3>
+              </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow">
-              <FaCalendarCheck className="text-3xl text-red-600 mb-3" />
-              <h3>Bookings</h3>
-              <p className="text-3xl font-bold">185</p>
+            <div className="col-md-6 col-lg-3">
+              <div className="card shadow-sm border-0 p-3">
+                <FaCalendarCheck className="text-danger fs-2 mb-2" />
+                <h6>Bookings</h6>
+                <h3 className="fw-bold">185</h3>
+              </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow">
-              <FaDollarSign className="text-3xl text-red-600 mb-3" />
-              <h3>Revenue</h3>
-              <p className="text-3xl font-bold">$850K</p>
+            <div className="col-md-6 col-lg-3">
+              <div className="card shadow-sm border-0 p-3">
+                <FaDollarSign className="text-danger fs-2 mb-2" />
+                <h6>Revenue</h6>
+                <h3 className="fw-bold">$850K</h3>
+              </div>
             </div>
 
           </div>
 
-          {/* Cars Management */}
-          <div className="bg-white rounded-2xl shadow p-6">
+          {/* Table Section */}
+          <div className="card border-0 shadow-sm p-3">
 
-            <div className="flex justify-between mb-6">
+            <div className="d-flex justify-content-between align-items-center mb-3">
 
-              <h2 className="text-2xl font-bold">
-                Vehicle Inventory
-              </h2>
+              <h4 className="fw-bold">Vehicle Inventory</h4>
 
-              <button className="bg-red-600 text-white px-5 py-2 rounded-lg">
+              <button className="btn btn-danger">
                 Add Vehicle
               </button>
 
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="table-responsive">
 
-              <table className="w-full">
+              <table className="table table-hover align-middle">
 
-                <thead>
-                  <tr className="border-b">
-                    <th className="p-3 text-left">Vehicle</th>
-                    <th className="p-3 text-left">Price</th>
-                    <th className="p-3 text-left">Status</th>
-                    <th className="p-3 text-left">Actions</th>
+                <thead className="table-light">
+                  <tr>
+                    <th>Vehicle</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
 
                 <tbody>
 
                   {cars.map((car) => (
-                    <tr key={car.id} className="border-b">
+                    <tr key={car.id}>
+                      <td>{car.name}</td>
+                      <td>{car.price}</td>
 
-                      <td className="p-3">
-                        {car.name}
+                      <td>
+                        <span
+                          className={`badge ${
+                            car.status === "Active"
+                              ? "bg-success"
+                              : "bg-warning text-dark"
+                          }`}
+                        >
+                          {car.status}
+                        </span>
                       </td>
 
-                      <td className="p-3">
-                        {car.price}
-                      </td>
-
-                      <td className="p-3">
-                        {car.status}
-                      </td>
-
-                      <td className="p-3 flex gap-2">
-
-                        <button className="bg-blue-600 text-white px-3 py-1 rounded">
+                      <td className="d-flex gap-2">
+                        <button className="btn btn-primary btn-sm">
                           Edit
                         </button>
-
-                        <button className="bg-red-600 text-white px-3 py-1 rounded">
+                        <button className="btn btn-danger btn-sm">
                           Delete
                         </button>
-
                       </td>
 
                     </tr>
