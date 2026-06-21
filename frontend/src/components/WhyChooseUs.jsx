@@ -1,11 +1,4 @@
-import {
-  FaShieldAlt,
-  FaMoneyBillWave,
-  FaHandshake,
-  FaHeadset,
-  FaCar,
-  FaCheckCircle,
-} from "react-icons/fa";
+import { FaShieldAlt, FaMoneyBillWave, FaHandshake, FaHeadset, FaCar, FaCheckCircle} from "react-icons/fa";
 
 const WhyChooseUs = () => {
   const features = [
@@ -44,53 +37,31 @@ const WhyChooseUs = () => {
   return (
     <section className="py-5 bg-light">
       <div className="container">
-
-        {/* Header */}
         <div className="text-center mb-5">
           <small className="text-danger fw-bold text-uppercase">
             Why Choose Us
           </small>
-
           <h2 className="fw-bold display-6 mt-2">
             A Better Way To Buy Cars
           </h2>
-
           <p className="text-muted mt-3">
             We make finding and purchasing your next vehicle simple.
           </p>
         </div>
-
-        {/* Grid */}
         <div className="row g-4">
 
           {features.map((feature, index) => (
             <div key={index} className="col-md-6 col-lg-4">
-
               <div className="card border-0 shadow-sm h-100 feature-card text-center">
-
                 <div className="card-body p-4">
-
-                  <div className="mb-3 text-danger fs-1">
-                    {feature.icon}
-                  </div>
-
-                  <h5 className="fw-bold mb-3">
-                    {feature.title}
-                  </h5>
-
-                  <p className="text-muted mb-0">
-                    {feature.description}
-                  </p>
-
+                  <div className="mb-3 text-danger fs-1"> {feature.icon}</div>
+                  <h5 className="fw-bold mb-3"> {feature.title}</h5>
+                  <p className="text-muted mb-0">{feature.description} </p>
                 </div>
-
               </div>
-
             </div>
           ))}
-
         </div>
-
       </div>
 
       {/* Hover effect */}

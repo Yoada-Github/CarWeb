@@ -8,16 +8,9 @@ const createBooking = async (req, res) => {
       car: req.body.carId,
       date: req.body.date,
     });
-
-    res.status(201).json({
-      success: true,
-      booking,
-    });
+    res.status(201).json({success: true,  booking, });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message, });
   }
 };
 
@@ -28,10 +21,7 @@ const getBookings = async (req, res) => {
       .populate("user")
       .populate("car");
 
-    res.status(200).json({
-      success: true,
-      bookings,
-    });
+    res.status(200).json({ success: true,  bookings,});
   } catch (error) {
     res.status(500).json({
       success: false,

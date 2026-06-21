@@ -25,9 +25,8 @@ const Testimonials = () => {
   return (
     <section className="container py-5">
   <h2 className="text-center mb-4">Testimonials</h2>
-
   <div className="row g-4">
-
+    
     {testimonials.map((t, i) => (
       <div className="col-md-4" key={i}>
         <div className="card p-4 shadow-sm">
@@ -37,7 +36,6 @@ const Testimonials = () => {
         </div>
       </div>
     ))}
-
   </div>
 </section>
   );
