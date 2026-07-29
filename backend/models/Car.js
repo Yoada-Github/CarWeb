@@ -2,16 +2,58 @@ import mongoose from "mongoose";
 
 const carSchema = new mongoose.Schema(
   {
-    name: String,
-    brand: String,
-    price: Number,
-    year: Number,
-    fuel: String,
-    transmission: String,
-    image: String,
-    description: String,
+    name: {
+      type: String,
+      required: true,
+    },
+
+    brand: {
+      type: String,
+      required: true,
+    },
+
+    price: {
+      type: Number,
+      required: true,
+    },
+
+    year: {
+      type: Number,
+      required: true,
+    },
+
+    mileage: {
+      type: Number,
+      default: 0,
+    },
+
+    fuel: {
+      type: String,
+    },
+
+    transmission: {
+      type: String,
+    },
+
+    color: {
+      type: String,
+    },
+
+    engine: {
+      type: String,
+    },
+
+    image: {
+      type: String,
+    },
+
+    description: {
+      type: String,
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  },
 );
 
 export default mongoose.model("Car", carSchema);

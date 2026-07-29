@@ -3,70 +3,39 @@ import Car from "../models/Car.js";
 // Get all cars with filters
 const getCars = async (req, res) => {
   try {
-    const {
-      brand,
-      fuel,
-      transmission,
-      minPrice,
-      maxPrice,
-      search,
-      sort,
-    } = req.query;
+    const { brand, fuel, color, mileage, engine, transmission, maxPrice } =
+      req.query;
 
     let filter = {};
 
-    // Brand Filter
     if (brand) {
       filter.brand = brand;
     }
+    if (color) {
+      filter.color = color;
+    }
+    if (mileage) {
+      filter.mileage = mileage;
+    }
+    if (engine) {
+      filter.engine = engine;
+    }
 
-    // Fuel Filter
     if (fuel) {
       filter.fuel = fuel;
     }
 
-    // Transmission Filter
     if (transmission) {
       filter.transmission = transmission;
     }
 
-    // Price Filter
-    if (minPrice || maxPrice) {
-      filter.price = {};
-
-      if (minPrice) {
-        filter.price.$gte = Number(minPrice);
-      }
-
-      if (maxPrice) {
-        filter.price.$lte = Number(maxPrice);
-      }
-    }
-
-    // Search by car name
-    if (search) {
-      filter.name = {
-        $regex: search,
-        $options: "i",
+    if (maxPrice) {
+      filter.price = {
+        $lte: Number(maxPrice),
       };
     }
 
-    let query = Car.find(filter);
-
-    // Sorting
-    if (sort === "price-low") {
-      query = query.sort({ price: 1 });
-    }
-
-    if (sort === "price-high") {
-      query = query.sort({ price: -1 });
-    }
-
-    if (sort === "newest") {
-      query = query.sort({ createdAt: -1 });
-    }
-
-    const cars = await query;
+    const cars = await Car.find(filter);
 
     res.status(200).json(cars);
   } catch (error) {
@@ -111,14 +80,10 @@ const createCar = async (req, res) => {
 // Update Car
 const updateCar = async (req, res) => {
   try {
-    const car = await Car.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    const car = await Car.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!car) {
       return res.status(404).json({
@@ -156,10 +121,4 @@ const deleteCar = async (req, res) => {
   }
 };
 
-export {
-  getCars,
-  getCarById,
-  createCar,
-  updateCar,
-  deleteCar,
-};
+export { getCars, getCarById, createCar, updateCar, deleteCar };

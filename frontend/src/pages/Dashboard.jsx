@@ -1,16 +1,20 @@
-import { FaUser, FaHeart, FaCar, FaCalendarCheck, FaCog, FaSignOutAlt,}from "react-icons/fa";
+import {FaUser, FaHeart, FaCalendarCheck,FaCog,FaSignOutAlt, FaCar,FaCheckCircle,FaClock,} from "react-icons/fa";
+import DBimg from "../assets/images/MR.jfif";
 
 const Dashboard = () => {
   const wishlistCars = [
     {
       id: 1,
       name: "BMW M4 Competition",
-      price: "$78,500",
+      price: 78500,
+      image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600",
     },
     {
       id: 2,
       name: "Mercedes AMG GT",
-      price: "$92,000",
+      price: 92000,
+      image:
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",
     },
   ];
 
@@ -18,120 +22,136 @@ const Dashboard = () => {
     {
       id: 1,
       car: "BMW M4 Competition",
-      date: "2026-06-15",
+      date: "June 15, 2026",
       status: "Confirmed",
     },
     {
       id: 2,
       car: "Audi RS7",
-      date: "2026-06-22",
+      date: "June 22, 2026",
       status: "Pending",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-50">
       <div className="max-w-7xl mx-auto p-6">
         <div className="grid lg:grid-cols-4 gap-6">
-          <div className="bg-white rounded-2xl shadow p-6 h-fit">
-            <div className="text-center">
-              <img
-                src="https://i.pravatar.cc/150"
-                alt="profile"
-                className="w-24 h-24 rounded-full mx-auto" />
-              <h2 className="font-bold text-xl mt-4">
-                Yoseph Adane
-              </h2>
-              <p className="text-gray-500">
-                Customer
+          {/* SIDEBAR */}
+          <aside
+            className="bg-slate-900 rounded-2xl p-6 text-white h-fit"
+      >
+            <div className="text-center pb-6 border-b border-slate-700">
+              <img src={DBimg} alt = "User"
+                className="w-24 h-24 rounded-full mx-auto border-4 border-red-600"/>
+              <h2 className="mt-4 text-xl font-bold">Yoseph Adane</h2>
+              <p className="text-slate-400">Customer Account</p>
+            </div>
+            <nav className="mt-6 space-y-2">
+              <button className=" flex items-center gap-3 w-full px-4 py-3 rounded-lg bg-red-600">
+                <FaUser /> Profile
+              </button>
+              <button className=" flex items-center gap-3 w-full px-4 py-3 rounded-lg hover:bg-slate-800">
+                <FaHeart /> Wishlist
+              </button>
+              <button className=" flex items-center gap-3 w-full px-4 py-3 rounded-lg hover:bg-slate-800">
+                <FaCalendarCheck />Bookings
+              </button>
+              <button className=" flex items-center gap-3 w-full px-4 py-3 rounded-lg hover:bg-slate-800">
+                <FaCog />Settings
+              </button>
+              <button className=" flex items-center gap-3 w-full px-4 py-3 rounded-lg text-red-400 hover:bg-slate-800">
+                <FaSignOutAlt /> Logout
+              </button>
+            </nav>
+          </aside>
+
+          {/* CONTENT */}
+          <section className="lg:col-span-3">
+            {/* HEADER */}
+            <div className=" bg-white rounded-2xl shadow-sm p-8 mb-6 border">
+              <h1 className="text-3xl font-bold text-slate-900">
+                Welcome Back, Yoseph
+              </h1>
+              <p className="text-slate-500 mt-2">
+                Manage your saved vehicles, bookings and account information.
               </p>
             </div>
-            <div className="mt-8 space-y-4">
-              <button className="flex items-center gap-3 w-full">
-                <FaUser />
-                Profile
-              </button>
-              <button className="flex items-center gap-3 w-full">
-                <FaHeart />
-                Wishlist
-              </button>
-              <button className="flex items-center gap-3 w-full">
-                <FaCalendarCheck />
-                Bookings
-              </button>
-              <button className="flex items-center gap-3 w-full">
-                <FaCog />
-                Settings
-              </button>
-              <button className="flex items-center gap-3 text-red-600 w-full">
-                <FaSignOutAlt />
-                Logout
-              </button>
+            {/* STATISTICS */}
+            <div className="grid md:grid-cols-3 gap-5 mb-6">
+              {[
+                ["Saved Cars", "12", FaHeart],
+                ["Test Drives", "5", FaCar],
+                ["Purchased", "2", FaCheckCircle],
+              ].map(([title, value, Icon]) => (
+                <div key={title} className=" bg-white border rounded-xl p-6 flex justify-between items-center" >
+                  <div>
+                    <p className="text-slate-500">{title}</p>
+                    <h2 className="text-3xl font-bold mt-2">{value}</h2>
+                  </div>
+                  <div className="bg-red-50 text-red-600 p-4 rounded-full">
+                    <Icon size={22} />
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-          {/* Content */}
-          <div className="lg:col-span-3">
-            {/* Welcome */}
-            <div className="bg-white rounded-2xl shadow p-6 mb-6">
-              <h1 className="text-3xl font-bold">Welcome Back 👋</h1>
-              <p className="text-gray-500 mt-2"> Manage your account, bookings and saved vehicles. </p>
-            </div>
-            {/* Stats */}
-            <div className="grid md:grid-cols-3 gap-6 mb-6">
-              <div className="bg-white p-6 rounded-2xl shadow">
-                <h3 className="text-gray-500"> Saved Cars </h3>
-                <p className="text-4xl font-bold text-red-600 mt-2">12  </p>
-              </div>
-              <div className="bg-white p-6 rounded-2xl shadow">
-                <h3 className="text-gray-500"> Test Drive</h3>
-                <p className="text-4xl font-bold text-red-600 mt-2"> 5</p>
-              </div>
-              <div className="bg-white p-6 rounded-2xl shadow">
-                <h3 className="text-gray-500"> Purchased Cars </h3>
-                <p className="text-4xl font-bold text-red-600 mt-2"> 2</p>
-              </div>
-            </div>
-
-            {/* Wishlist */}
-            <div className="bg-white rounded-2xl shadow p-6 mb-6">
-              <h2 className="text-2xl font-bold mb-4"> Wishlist Cars</h2>
-              <div className="space-y-4">
+            {/* WISHLIST */}
+            <div className="bg-white border rounded-2xl p-6 mb-6">
+              <h2 className=" text-xl font-bold mb-5" >
+                Saved Vehicles
+              </h2>
+              <div className="grid md:grid-cols-2 gap-5">
                 {wishlistCars.map((car) => (
-                  <div
-                    key={car.id}
-                    className="border rounded-xl p-4 flex justify-between" >
-                    <span>{car.name}</span>
-                    <span className="font-bold text-red-600">{car.price} </span>
+                  <div key={car.id} className=" border rounded-xl overflow-hidden hover:shadow-md transition ">
+                    <img src={car.image} className="h-36 w-full object-cover " />
+                    <div className="p-4">
+                      <h3 className="font-bold">{car.name}</h3>
+                      <p className="text-red-600 font-bold mt-2">
+                        ${car.price.toLocaleString()}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Bookings */}
-            <div className="bg-white rounded-2xl shadow p-6">
-              <h2 className="text-2xl font-bold mb-4"> Upcoming Test Drives </h2>
+            {/* BOOKINGS */}
+            <div className="bg-white border rounded-2xl p-6">
+              <h2 className=" text-xl font-bold mb-5">
+                Upcoming Test Drives
+              </h2>
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b">
-                      <th className="text-left p-3"> Vehicle</th>
-                      <th className="text-left p-3"> Date</th>
-                      <th className="text-left p-3"> Status </th>
+                    <tr className="border-b text-slate-500">
+                      <th className="text-left p-3">Vehicle</th>
+                      <th className="text-left p-3">Date</th>
+                      <th className="text-left p-3">Status</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {bookings.map((booking) => (
-                      <tr key={booking.id} className="border-b">
-                        <td className="p-3"> {booking.car}</td>
-                        <td className="p-3">  {booking.date} </td>
-                        <td className="p-3"> {booking.status}</td>
+                    {bookings.map((item) => (
+                      <tr key={item.id} className="border-b">
+                        <td className="p-3 font-medium">{item.car}</td>
+                        <td className="p-3">{item.date}</td>
+                        <td className="p-3">
+                          {item.status === "Confirmed" ? (
+                            <span className="flex items-center gap-2 text-green-600 font-semibold">
+                              <FaCheckCircle />Confirmed
+                            </span>
+                          ) : (
+                            <span className=" flex items-center gap-2 text-yellow-600 font-semibold" >
+                              <FaClock />
+                              Pending
+                            </span>
+                          )}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>

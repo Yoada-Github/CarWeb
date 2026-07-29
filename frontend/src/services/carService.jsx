@@ -19,3 +19,5 @@ export const updateCar = (id, carData) => {
 export const deleteCar = (id) => {
   return API.delete(`/cars/${id}`);
 };
+
+export default getCars;

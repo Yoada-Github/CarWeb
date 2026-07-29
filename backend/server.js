@@ -12,60 +12,62 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+// ===============================
+// Connect Database
+// ===============================
+connectDB();
+
+// ===============================
+// Middlewares
+// ===============================
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// ===============================
 // Home Route
+// ===============================
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "CarWeb API Running...",
+    message: "Welcome to CarWeb API 🚗",
   });
 });
 
+// ===============================
 // API Routes
+// ===============================
 app.use("/api/auth", authRoutes);
 app.use("/api/cars", carRoutes);
 app.use("/api/bookings", bookingRoutes);
 
-// 404 Handler
-app.use("*", (req, res) => {
+// ===============================
+// 404 Route (Express 5)
+// ===============================
+app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: "Route not found",
+    message: "Route Not Found",
   });
 });
 
+// ===============================
 // Global Error Handler
+// ===============================
 app.use((err, req, res, next) => {
   console.error(err.stack);
 
-  res.status(500).json({
+  res.status(err.status || 500).json({
     success: false,
-    message: err.message || "Server Error",
+    message: err.message || "Internal Server Error",
   });
 });
 
+// ===============================
 // Start Server
-const startServer = async () => {
-  try {
-    await connectDB();
+// ===============================
+const PORT = process.env.PORT || 5000;
 
-    const PORT = process.env.PORT || 5000;
-
-    app.listen(PORT, () => {
-      console.log(
-        `🚀 Server running on http://localhost:${PORT}`
-      );
-    });
-  } catch (error) {
-    console.error("Database Connection Failed");
-    console.error(error.message);
-
-    process.exit(1);
-  }
-};
-
-startServer();
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+});
