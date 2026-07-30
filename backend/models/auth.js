@@ -1,16 +1,48 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
-  {
-    name: String,
-    email: { type: String, unique: true },
-    password: {type: String, unique: true},
-    role: {
-      type: String,
-      default: "user", // user | admin
-    },
-  },
-  { timestamps: true }
+{
+
+name:{
+type:String,
+required:true
+},
+
+
+email:{
+type:String,
+required:true,
+unique:true
+},
+
+
+password:{
+type:String,
+required:true
+},
+
+
+role:{
+type:String,
+default:"customer"
+},
+
+
+wishlist:[
+{
+type:mongoose.Schema.Types.ObjectId,
+ref:"Car"
+}
+]
+
+
+},
+
+{
+timestamps:true
+}
+
 );
 
-export default mongoose.model("User", userSchema);
+
+export default mongoose.model("User",userSchema);

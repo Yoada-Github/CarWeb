@@ -2,15 +2,32 @@ import mongoose from "mongoose";
 
 const bookingSchema = new mongoose.Schema(
   {
-    user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-    car: { type: mongoose.Schema.Types.ObjectId, ref: "Car" },
-    date: String,
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    car: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Car",
+      required: true,
+    },
+
+    date: {
+      type: String,
+      required: true,
+    },
+
     status: {
       type: String,
-      default: "pending",
+      default: "Pending",
     },
   },
-  { timestamps: true }
+
+  {
+    timestamps: true,
+  },
 );
 
 export default mongoose.model("Booking", bookingSchema);

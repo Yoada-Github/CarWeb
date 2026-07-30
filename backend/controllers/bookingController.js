@@ -8,20 +8,18 @@ const createBooking = async (req, res) => {
       car: req.body.carId,
       date: req.body.date,
     });
-    res.status(201).json({success: true,  booking, });
+    res.status(201).json({ success: true, booking });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message, });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
 // Get All Bookings
 const getBookings = async (req, res) => {
   try {
-    const bookings = await Booking.find()
-      .populate("user")
-      .populate("car");
+    const bookings = await Booking.find().populate("user").populate("car");
 
-    res.status(200).json({ success: true,  bookings,});
+    res.status(200).json({ success: true, bookings });
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -30,5 +28,17 @@ const getBookings = async (req, res) => {
   }
 };
 
+const getUserBookings = async (req, res) => {
+  try {
+    const bookings = await Booking.find({
+      user: req.params.userId,
+    }).populate("car");
+
+    res.status(200).json({ success: true, bookings });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
 // Export all controllers at the bottom
-export {createBooking,getBookings,};
+export { createBooking, getBookings, getUserBookings };
+
