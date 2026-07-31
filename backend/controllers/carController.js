@@ -45,6 +45,23 @@ const getCars = async (req, res) => {
   }
 };
 
+const getAdminCars = async (req, res) => {
+  try {
+
+    const cars = await Car.find()
+      .sort({ createdAt: -1 });
+
+    res.status(200).json(cars);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message
+    });
+
+  }
+};
+
 // Get Single Car
 const getCarById = async (req, res) => {
   try {
@@ -69,7 +86,10 @@ const createCar = async (req, res) => {
   try {
     const car = await Car.create(req.body);
 
-    res.status(201).json(car);
+    res.status(201).json({
+      message:"Car created successfully",
+      car
+    });
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -77,13 +97,10 @@ const createCar = async (req, res) => {
   }
 };
 
-// Update Car
-const updateCar = async (req, res) => {
+// UPDATE CAR
+ const updateCar = async (req, res) => {
   try {
-    const car = await Car.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const car = await Car.findById(req.params.id);
 
     if (!car) {
       return res.status(404).json({
@@ -91,7 +108,22 @@ const updateCar = async (req, res) => {
       });
     }
 
-    res.status(200).json(car);
+    car.name = req.body.name;
+    car.brand = req.body.brand;
+    car.price = req.body.price;
+    car.year = req.body.year;
+    car.image = req.body.image;
+    car.engine = req.body.engine;
+    car.mileage = req.body.mileage;
+    car.color = req.body.color;
+    car.fuel = req.body.fuel;
+    car.transmission = req.body.transmission;
+    car.location = req.body.location;
+    car.description = req.body.description;
+
+    const updatedCar = await car.save();
+
+    res.json(updatedCar);
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -121,4 +153,4 @@ const deleteCar = async (req, res) => {
   }
 };
 
-export { getCars, getCarById, createCar, updateCar, deleteCar };
+export { getCars, getCarById, createCar, updateCar, deleteCar, getAdminCars, };

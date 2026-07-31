@@ -11,6 +11,7 @@ const car = [
     color: "Black",
     engine: "Twin Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200",
     description:
       "The BMW M4 Competition delivers outstanding performance, luxury, and cutting-edge technology. Designed for enthusiasts who demand speed, comfort, and prestige.",
@@ -27,6 +28,7 @@ const car = [
     color: "Silver",
     engine: "Twin Turbo V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
     description:
@@ -44,6 +46,7 @@ const car = [
     color: "Gray",
     engine: "Twin Turbo V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200",
     description:
@@ -61,6 +64,7 @@ const car = [
     color: "White",
     engine: "Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1200",
     description:
       "Reliable, fuel-efficient sedan with modern safety technology.",
@@ -77,6 +81,7 @@ const car = [
     color: "Red",
     engine: "Dual Electric Motor",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200",
     description:
       "Fast, efficient electric sedan featuring Autopilot and long-range battery.",
@@ -93,6 +98,7 @@ const car = [
     color: "Blue",
     engine: "V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200",
     description:
@@ -110,6 +116,7 @@ const car = [
     color: "Black",
     engine: "Electric",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200",
     description:
@@ -127,6 +134,7 @@ const car = [
     color: "Dark Gray",
     engine: "Turbo Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200",
     description:
@@ -144,6 +152,7 @@ const car = [
     color: "White",
     engine: "electric",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1200",
     description:
@@ -161,6 +170,7 @@ const car = [
     color: "Yellow",
     engine: "Twin Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
     description:
@@ -177,6 +187,7 @@ const car = [
     transmission: "Automatic",
     color: "Pearl White",
     engine: "Turbo Hybrid",
+    status:"Available",
     location: "Addis Ababa",
     image:
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200",
@@ -194,6 +205,7 @@ const car = [
     transmission: "Automatic",
     color: "Green",
     engine: "Diesel",
+    status:"Available",
     location: "Addis Ababa",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
@@ -228,6 +240,7 @@ const car = [
     color: "Red",
     engine: "Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=1200",
     description: "Sporty hatchback with sharp handling and premium interior.",
@@ -244,6 +257,7 @@ const car = [
     color: "Black",
     engine: "V eight",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=1200",
     description: "Luxury full-size SUV built for comfort and rugged terrain.",
   },
@@ -259,6 +273,7 @@ const car = [
     color: "Deep Blue",
     engine: "Skyactiv",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?w=1200",
     description:
@@ -276,6 +291,7 @@ const car = [
     color: "Silver",
     engine: "Boxer",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?w=1200",
     description:
@@ -293,6 +309,7 @@ const car = [
     color: "Gray",
     engine: "Plug-in Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1200",
     description:
@@ -310,6 +327,7 @@ const car = [
     color: "Green",
     engine: "V six",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
     description: "The ultimate off-road SUV with removable doors and roof.",
@@ -326,6 +344,7 @@ const car = [
     color: "Rosso Red",
     engine: "Twin Turbo V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
     description:
@@ -343,6 +362,8 @@ const car = [
     color: "Pearl White",
     engine: "Twin Turbo Diesel",
     location: "Addis Ababa",
+    status:"Available",
+
     image:
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200",
     description:
@@ -360,6 +381,7 @@ const car = [
     color: "Blue",
     engine: "Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200",
     description:
       "Reliable family SUV offering excellent fuel economy and modern technology.",
@@ -376,6 +398,7 @@ const car = [
     color: "Black",
     engine: "Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200",
     description:
@@ -393,6 +416,7 @@ const car = [
     color: "Gray",
     engine: "Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200",
     description:
@@ -410,6 +434,7 @@ const car = [
     color: "Silver",
     engine: "Turbo Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
     description:
@@ -427,6 +452,7 @@ const car = [
     color: "White",
     engine: "Dual Electric Motor",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200",
     description:
       "Electric SUV delivering long range, quick acceleration, and advanced autonomous features.",
@@ -443,6 +469,7 @@ const car = [
     color: "Orange",
     engine: "Bi-Turbo Diesel",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1200",
     description:
@@ -460,6 +487,7 @@ const car = [
     color: "Silver",
     engine: "Turbo",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?w=1200",
     description:
@@ -477,6 +505,7 @@ const car = [
     color: "Black",
     engine: "V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?w=1200",
     description:
@@ -494,6 +523,7 @@ const car = [
     color: "White",
     engine: "Turbo Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200",
     description:
@@ -511,6 +541,7 @@ const car = [
     color: "Gray",
     engine: "Electric",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=1200",
     description:
       "Award-winning electric crossover with ultra-fast charging capability.",
@@ -527,6 +558,7 @@ const car = [
     color: "Blue",
     engine: "Electric",
     location: "Addis Ababa",
+    status:"Available",
     image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200",
     description: "Comfortable SUV ideal for families and long-distance travel.",
   },
@@ -542,6 +574,7 @@ const car = [
     color: "Green",
     engine: "Boxer",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
     description:
@@ -559,6 +592,7 @@ const car = [
     color: "Red",
     engine: "Turbo Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200",
     description:
@@ -576,6 +610,7 @@ const car = [
     color: "Black",
     engine: " V six",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1200",
     description:
@@ -593,6 +628,7 @@ const car = [
     color: "White",
     engine: " Twin Turbo V six",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200",
     description:
@@ -610,6 +646,7 @@ const car = [
     color: "Silver",
     engine: " Plug-in Hybrid",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200",
     description:
@@ -627,6 +664,7 @@ const car = [
     color: "Black",
     engine: " V six",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200",
     description:
@@ -644,6 +682,7 @@ const car = [
     color: "Dark Gray",
     engine: "Twin Turbo V six",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
     description:
@@ -661,6 +700,7 @@ const car = [
     color: "Rosso Corsa",
     engine: "Twin Turbo V eight",
     location: "Addis Ababa",
+    status:"Available",
     image:
       "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200",
     description:
@@ -680,6 +720,7 @@ const car = [
     color: "Rosso Red",
     engine: "Twin Turbo V eight",
     location: "Addis Ababa",
+    status:"Available",
     description:
       "An exotic supercar delivering breathtaking performance and unmistakable Italian design.",
   },
@@ -694,7 +735,9 @@ const car = [
     year: 2024,
     fuel: "Petrol",
     transmission: "Automatic",
+    location: "Addis Ababa",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+    status:"Available",
     description: "High performance coupe",
   },
   {
@@ -710,6 +753,7 @@ const car = [
     color: "Rosso Red",
     engine: "Twin Turbo V six",
     location: "Addis Ababa",
+    status:"Available",
     description:
       "An exotic supercar delivering breathtaking performance and unmistakable Italian design.",
   },
@@ -722,7 +766,6 @@ const car = [
     fuel: "Hybrid",
     transmission: "Automatic",
     mileage: "8200 ",
-    fuel: "Petrol",
     color: "Gray",
     engine: "Twin Turbo V six",
     location: "Addis Ababa",
@@ -736,7 +779,6 @@ const car = [
     id: 45,
     name: "Toyota Corolla",
     price: 25000,
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800",
     brand: "Toyota",
     year: 2023,
     mileage: "5500 ",
@@ -745,6 +787,9 @@ const car = [
     color: "white",
     engine: " Twin Turbo",
     location: "Addis Ababa",
+    status:"Available",
+    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800",
+
   },
 ]
 

@@ -1,4 +1,5 @@
 import {  FaCar, FaUsers, FaTrophy, FaMapMarkerAlt, FaCheckCircle} from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const About = () => {
   return (
@@ -32,15 +33,11 @@ const About = () => {
       <section className="container py-5">
         <div className="row align-items-center g-5">
           <div className="col-lg-6">
-            <img
-              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000"
-              alt="About Us"
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000" alt="About Us"
               className="img-fluid rounded-4 shadow-lg" />
           </div>
           <div className="col-lg-6">
-            <h2 className="fw-bold mb-4">
-              Who We Are
-            </h2>
+            <h2 className="fw-bold mb-4"> Who We Are </h2>
             <p className="text-muted fs-5">
               AutoHub is a modern automotive marketplace dedicated
               to helping buyers find their dream vehicles with
@@ -51,9 +48,9 @@ const About = () => {
               secure transactions, and a seamless experience
               from browsing to purchase.
             </p>
-            <button className="btn btn-danger btn-lg mt-3">
-              Explore Cars
-            </button>
+           <Link to="/car" className="btn btn-danger px-4 py-2">
+                Explore Cars
+            </Link>
           </div>
         </div>
       </section>
@@ -142,9 +139,9 @@ const About = () => {
         <div className="container text-center">
           <h2 className="fw-bold mb-3">Ready to Find Your Dream Car?</h2>
           <p className="lead mb-4"> Browse hundreds of verified vehicles from trusted sellers. </p>
-          <button className="btn btn-danger btn-lg px-5">
-            Browse Cars
-          </button>
+          <Link to="/car" className="btn btn-danger px-4 py-2">
+                Browse Cars
+          </Link>
         </div>
       </section>
     </div>

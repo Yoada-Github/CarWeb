@@ -50,6 +50,11 @@ const carSchema = new mongoose.Schema(
     description: {
       type: String,
     },
+    status: {
+      type: String,
+      enum: ["Available", "Reserved", "Sold"],
+      default: "Available",
+    },
   },
   {
     timestamps: true,
