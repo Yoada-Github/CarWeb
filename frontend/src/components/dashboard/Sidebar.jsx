@@ -1,10 +1,4 @@
-import {
-  FaUser,
-  FaHeart,
-  FaCalendarCheck,
-  FaCog,
-  FaSignOutAlt,
-} from "react-icons/fa";
+import { FaUser,FaHeart, FaCalendarCheck, FaCog, FaSignOutAlt,} from "react-icons/fa";
 
 const Sidebar = ({ activeTab, setActiveTab, logout, image }) => {
   const menu = [
@@ -47,8 +41,7 @@ const Sidebar = ({ activeTab, setActiveTab, logout, image }) => {
             key={item.name}
             onClick={() => setActiveTab(item.name)}
             className={`flex items-center gap-3 w-full px-5 py-3 rounded-xl transition
-            ${activeTab === item.name ? "bg-red-600" : "hover:bg-slate-800"}
-`}>
+            ${activeTab === item.name ? "bg-red-600" : "hover:bg-slate-800"}`}>
             {item.icon}
             {item.label}
           </button>

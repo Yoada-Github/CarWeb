@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import Sidebar from "../components/dashboard/Sidebar";
 import DashboardStats from "../components/dashboard/DashboardStats";
 import Profile from "../components/dashboard/Profile";
@@ -8,7 +7,6 @@ import Wishlist from "../components/dashboard/Wishlist";
 import Bookings from "../components/dashboard/Bookings";
 import Settings from "../components/dashboard/Settings";
 import API from "../services/api";
-
 import DBimg from "../assets/images/MR.jfif";
 
 const Dashboard = () => {
