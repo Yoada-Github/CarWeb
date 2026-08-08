@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import API from "../services/api";
+import { useNavigate } from "react-router-dom";
 import {
   FaGasPump,
   FaCogs,
@@ -17,6 +18,7 @@ const CarDetails = () => {
 
   const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
+const navigate = useNavigate();
 
   useEffect(() => {
     const fetchCar = async () => {
@@ -157,7 +159,10 @@ const CarDetails = () => {
                   Addis Ababa
                 </div>
 
-                <button className="btn btn-danger w-100 mb-3">
+                <button
+                  className="btn btn-danger w-100 mb-3"
+                  onClick={() => navigate(`/cars/${car._id}/book`)}
+                >
                   <FaCar className="me-2" />
                   Book Test Drive
                 </button>

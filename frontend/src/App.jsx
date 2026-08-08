@@ -8,7 +8,9 @@ import {
   Navigate,
 } from "react-router-dom";
 import About from "./pages/About";
+import AdminBookings from "./pages/AdminBookings";
 import Admin from "./pages/Admin";
+import Booking from "./components/dashboard/Bookings";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import CarDetails from "./pages/CarDetails";
@@ -30,10 +32,12 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/admin/edit-car/:id" element={<EditCar />} />
         <Route path="/admin/add-car" element={<AddCar />} />
+        <Route path="/cars/:id/book" element={<Booking />} />
         <Route path="/admin/manage-cars" element={<ManageCars />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/cars/:id" element={<CarDetails />} />
         <Route path="/car" element={<Cars />} />
+        <Route path="/admin/bookings" element={<AdminBookings />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
         <Route

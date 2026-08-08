@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const bookingSchema = new mongoose.Schema(
   {
-    user: {
+    customer: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
@@ -19,15 +19,25 @@ const bookingSchema = new mongoose.Schema(
       required: true,
     },
 
+    time: {
+      type: String,
+    },
+
+    phone: {
+      type: String,
+    },
+
     status: {
       type: String,
+      enum: ["Pending", "Confirmed", "Cancelled", "Completed"],
       default: "Pending",
     },
   },
-
   {
     timestamps: true,
-  },
+  }
 );
 
-export default mongoose.model("Booking", bookingSchema);
+const Booking = mongoose.model("Booking", bookingSchema);
+
+export default Booking;

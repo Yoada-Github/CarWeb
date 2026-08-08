@@ -1,7 +1,10 @@
 import express from "express";
 
 import {
-  createBooking,
+  createBooking, 
+  getCustomerBookings, 
+  updateBookingStatus, 
+  deleteBooking,
   getBookings,
   getUserBookings,
 } from "../controllers/bookingController.js";
@@ -14,4 +17,7 @@ const router = express.Router();
 router.post("/", protect, createBooking);
 router.get("/", protect, adminOnly, getBookings);
 router.get("/user/:userId", protect, getUserBookings);
+router.get("/my", protect, getCustomerBookings);
+router.put("/admin/:id", protect, updateBookingStatus);
+router.delete("/admin/:id", protect, deleteBooking);
 export default router;
