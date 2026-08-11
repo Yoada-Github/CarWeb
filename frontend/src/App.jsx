@@ -14,6 +14,7 @@ import Booking from "./components/dashboard/Bookings";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import CarDetails from "./pages/CarDetails";
+import BookTestDrive from "./pages/BookTestDrive";
 import Contact from "./pages/Contact";
 import Cars from "./pages/Cars";
 import EditCar from "./pages/EditCar";
@@ -32,6 +33,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/admin/edit-car/:id" element={<EditCar />} />
         <Route path="/admin/add-car" element={<AddCar />} />
+        <Route path="/book-test-drive/:carId" element={<BookTestDrive />} />
         <Route path="/cars/:id/book" element={<Booking />} />
         <Route path="/admin/manage-cars" element={<ManageCars />} />
         <Route path="/contact" element={<Contact />} />

@@ -1,9 +1,8 @@
 import Booking from "../models/Booking.js";
 
-
 // CREATE BOOKING
 
- const createBooking = async (req, res) => {
+const createBooking = async (req, res) => {
   try {
     console.log("REQ USER:", req.user);
     console.log("BOOKING DATA:", req.body);
@@ -44,10 +43,8 @@ import Booking from "../models/Booking.js";
   }
 };
 
-
-
 // GET ALL BOOKINGS FOR ADMIN
- const getBookings = async (req, res) => {
+const getBookings = async (req, res) => {
   try {
     const bookings = await Booking.find()
       .populate("customer", "name email phone")
@@ -64,9 +61,8 @@ import Booking from "../models/Booking.js";
   }
 };
 
-
 // GET CUSTOMER BOOKINGS
- const getCustomerBookings = async (req, res) => {
+const getCustomerBookings = async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({
@@ -91,46 +87,33 @@ import Booking from "../models/Booking.js";
   }
 };
 
-
-// const getUserBookings = async (req, res) => {
-//   try {
-//     const bookings = await Booking.find({
-//       user: req.params.userId,
-//     }).populate("car");
-
-//     res.status(200).json({ success: true, bookings });
-//   } catch (error) {
-//     res.status(500).json({ success: false, message: error.message });
-//   }
-// };
- const getUserBookings = async (req, res) => {
+const getUserBookings = async (req, res) => {
   try {
     const { userId } = req.params;
     console.log("USER ID FROM URL:", req.params.userId);
 
-    // Find bookings and populate customer + car information 
-    const bookings = await Booking.find({ customer: userId }) 
-    .populate("customer", "name email phone") 
-    .populate("car", "name brand image price year") 
-    .sort({ createdAt: -1 });
+    // Find bookings and populate customer + car information
+    const bookings = await Booking.find({ customer: userId })
+      .populate("customer", "name email phone")
+      .populate("car", "name brand image price year")
+      .sort({ createdAt: -1 });
 
-    
-    console.log( "MATCHED BOOKINGS:", JSON.stringify(bookings, null, 2) ); 
+    console.log("MATCHED BOOKINGS:", JSON.stringify(bookings, null, 2));
 
-    res.status(200).json({ 
-      success: 
-      true, bookings, 
-    }); 
-  } catch (error) { 
-    console.error("Get user bookings error:", error); 
-      res.status(500).json({ 
-        success: false,
-        message: "Failed to load bookings", 
-        error: error.message, 
-      }); 
-    } 
-  };
-  
+    res.status(200).json({
+      success: true,
+      bookings,
+    });
+  } catch (error) {
+    console.error("Get user bookings error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to load bookings",
+      error: error.message,
+    });
+  }
+};
+
 // UPDATE BOOKING STATUS
 const updateBookingStatus = async (req, res) => {
   try {
@@ -139,7 +122,7 @@ const updateBookingStatus = async (req, res) => {
     const booking = await Booking.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true }
+      { new: true },
     )
       .populate("customer", "name email phone")
       .populate("car", "name brand price image year");
@@ -164,7 +147,7 @@ const updateBookingStatus = async (req, res) => {
 };
 
 // DELETE BOOKING
- const deleteBooking = async (req, res) => {
+const deleteBooking = async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
 
@@ -188,5 +171,11 @@ const updateBookingStatus = async (req, res) => {
   }
 };
 
-export { createBooking, getBookings, getUserBookings, getCustomerBookings, updateBookingStatus, deleteBooking };
-
+export {
+  createBooking,
+  getBookings,
+  getUserBookings,
+  getCustomerBookings,
+  updateBookingStatus,
+  deleteBooking,
+};

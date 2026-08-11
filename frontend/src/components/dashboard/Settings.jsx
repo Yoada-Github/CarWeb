@@ -6,13 +6,11 @@ const Settings = () => {
       <h2 className="text-2xl font-bold mb-6">Settings</h2>
 
       <div className="space-y-4">
-        <button  className="border p-5 rounded-xl w-full flex gap-3 hover:bg-gray-50"
-        >
+        <button className="border p-5 rounded-xl w-full flex gap-3 hover:bg-gray-50">
           <FaLock />
           Change Password
         </button>
-        <button className="border p-5 rounded-xl w-full flex gap-3 hover:bg-gray-50"
-        >
+        <button className="border p-5 rounded-xl w-full flex gap-3 hover:bg-gray-50">
           <FaBell />
           Notifications
         </button>

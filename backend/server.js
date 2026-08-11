@@ -12,21 +12,12 @@ dotenv.config();
 
 const app = express();
 
-// ===============================
-// Connect Database
-// ===============================
 connectDB();
 
-// ===============================
-// Middlewares
-// ===============================
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ===============================
-// Home Route
-// ===============================
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -34,16 +25,12 @@ app.get("/", (req, res) => {
   });
 });
 
-// ===============================
-// API Routes
-// ===============================
+
 app.use("/api/auth", authRoutes);
 app.use("/api/cars", carRoutes);
 app.use("/api/bookings", bookingRoutes);
 
-// ===============================
-// 404 Route (Express 5)
-// ===============================
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -51,9 +38,7 @@ app.use((req, res) => {
   });
 });
 
-// ===============================
-// Global Error Handler
-// ===============================
+
 app.use((err, req, res, next) => {
   console.error(err.stack);
 
@@ -63,9 +48,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ===============================
-// Start Server
-// ===============================
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

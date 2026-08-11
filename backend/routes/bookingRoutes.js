@@ -15,7 +15,7 @@ import adminOnly from "../middleware/adminMiddleware.js";
 const router = express.Router();
 
 router.post("/", protect, createBooking);
-router.get("/", protect, adminOnly, getBookings);
+router.get("/admin/all", protect, adminOnly, getBookings);
 router.get("/user/:userId", protect, getUserBookings);
 router.get("/my", protect, getCustomerBookings);
 router.put("/admin/:id", protect, updateBookingStatus);

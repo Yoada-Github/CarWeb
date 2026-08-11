@@ -7,7 +7,6 @@ dotenv.config();
 
 const importData = async () => {
   try {
-
     await connectDB();
 
     console.log("Number of cars in seed file:", cars.length);
@@ -19,13 +18,10 @@ const importData = async () => {
     console.log(`${insertedCars.length} Cars imported successfully!`);
 
     process.exit();
-
   } catch (error) {
-
     console.log(error);
 
     process.exit(1);
-
   }
 };
 

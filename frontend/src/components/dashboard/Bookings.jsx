@@ -51,14 +51,11 @@ const Booking = () => {
 
     try {
       setSubmitting(true);
-
       const user = JSON.parse(localStorage.getItem("user"));
-
       if (!user) {
         navigate("/login");
         return;
       }
-
       await API.post("/bookings", {
         car: car._id,
         customer: user._id || user.id,
@@ -68,19 +65,14 @@ const Booking = () => {
       });
 
       alert("Test drive booked successfully!");
-
-      navigate("/dashboard");
+      navigate(`/book-test-drive/${car._id}`);
     } catch (error) {
       console.error(error);
-      alert(
-        error.response?.data?.message ||
-          "Unable to complete booking."
-      );
+      alert(error.response?.data?.message || "Unable to complete booking.");
     } finally {
       setSubmitting(false);
     }
   };
-
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -102,9 +94,7 @@ const Booking = () => {
   return (
     <div className="min-h-screen bg-slate-100 py-12">
       <div className="max-w-6xl mx-auto px-6">
-
         <div className="grid lg:grid-cols-2 gap-8">
-
           {/* VEHICLE */}
           <div className="bg-white rounded-3xl shadow-sm overflow-hidden">
             <img
@@ -112,23 +102,16 @@ const Booking = () => {
               alt={car.name}
               className="w-full h-80 object-cover"
             />
-
             <div className="p-8">
               <span className="text-sm text-red-600 font-semibold">
                 TEST DRIVE
               </span>
-
-              <h1 className="text-3xl font-bold mt-2">
-                {car.name}
-              </h1>
-
+              <h1 className="text-3xl font-bold mt-2">{car.name}</h1>
               <p className="text-slate-500 mt-2">
                 {car.brand} • {car.year} • {car.transmission}
               </p>
-
               <div className="flex items-center gap-2 mt-5">
                 <FaCar className="text-red-600" />
-
                 <span className="font-semibold">
                   ${Number(car.price).toLocaleString()}
                 </span>
@@ -138,10 +121,7 @@ const Booking = () => {
 
           {/* BOOKING FORM */}
           <div className="bg-white rounded-3xl shadow-sm p-8">
-
-            <h2 className="text-2xl font-bold">
-              Book a Test Drive
-            </h2>
+            <h2 className="text-2xl font-bold">Book a Test Drive</h2>
 
             <p className="text-slate-500 mt-2 mb-6">
               Choose your preferred date and time.
@@ -149,48 +129,28 @@ const Booking = () => {
 
             {/* CUSTOMER */}
             <div className="bg-slate-50 rounded-xl p-4 mb-6">
-
               <div className="flex items-center gap-3 mb-3">
                 <FaUser className="text-red-600" />
-
                 <div>
-                  <p className="text-sm text-slate-500">
-                    Customer
-                  </p>
-
-                  <p className="font-semibold">
-                    {user?.name}
-                  </p>
+                  <p className="text-sm text-slate-500">Customer</p>
+                  <p className="font-semibold">{user?.name}</p>
                 </div>
               </div>
-
               <div className="flex items-center gap-3">
                 <FaEnvelope className="text-red-600" />
-
                 <div>
-                  <p className="text-sm text-slate-500">
-                    Email
-                  </p>
-
-                  <p className="font-semibold">
-                    {user?.email}
-                  </p>
+                  <p className="text-sm text-slate-500">Email</p>
+                  <p className="font-semibold">{user?.email}</p>
                 </div>
               </div>
-
             </div>
 
             <form onSubmit={handleSubmit}>
-
               {/* PHONE */}
               <div className="mb-4">
-
-                <label className="form-label">
-                  Phone Number
-                </label>
+                <label className="form-label">Phone Number</label>
 
                 <div className="input-group">
-
                   <span className="input-group-text">
                     <FaPhone />
                   </span>
@@ -204,19 +164,14 @@ const Booking = () => {
                     placeholder="09XXXXXXXX"
                     required
                   />
-
                 </div>
               </div>
 
               {/* DATE */}
               <div className="mb-4">
-
-                <label className="form-label">
-                  Preferred Date
-                </label>
+                <label className="form-label">Preferred Date</label>
 
                 <div className="input-group">
-
                   <span className="input-group-text">
                     <FaCalendarAlt />
                   </span>
@@ -229,19 +184,14 @@ const Booking = () => {
                     className="form-control"
                     required
                   />
-
                 </div>
               </div>
 
               {/* TIME */}
               <div className="mb-5">
-
-                <label className="form-label">
-                  Preferred Time
-                </label>
+                <label className="form-label">Preferred Time</label>
 
                 <div className="input-group">
-
                   <span className="input-group-text">
                     <FaClock />
                   </span>
@@ -253,55 +203,26 @@ const Booking = () => {
                     className="form-select"
                     required
                   >
-                    <option value="">
-                      Select time
-                    </option>
-
-                    <option value="09:00">
-                      09:00 AM
-                    </option>
-
-                    <option value="10:00">
-                      10:00 AM
-                    </option>
-
-                    <option value="11:00">
-                      11:00 AM
-                    </option>
-
-                    <option value="13:00">
-                      01:00 PM
-                    </option>
-
-                    <option value="14:00">
-                      02:00 PM
-                    </option>
-
-                    <option value="15:00">
-                      03:00 PM
-                    </option>
-
-                    <option value="16:00">
-                      04:00 PM
-                    </option>
-
+                    <option value="">Select time</option>
+                    <option value="09:00">09:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="13:00">01:00 PM</option>
+                    <option value="14:00">02:00 PM</option>
+                    <option value="15:00">03:00 PM</option>
+                    <option value="16:00">04:00 PM</option>
                   </select>
-
                 </div>
               </div>
-
               <button
-                type="submit"
-                disabled={submitting}
-                className="btn btn-danger w-100 py-3 fw-semibold"
+                onClick={() => {
+                  navigate(`/book-test-drive/${car._id}`);
+                }}
+                className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-semibold transition"
               >
-                {submitting
-                  ? "Booking..."
-                  : "Confirm Test Drive"}
+                Test Drive
               </button>
-
             </form>
-
           </div>
         </div>
       </div>

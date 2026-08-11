@@ -47,18 +47,13 @@ const getCars = async (req, res) => {
 
 const getAdminCars = async (req, res) => {
   try {
-
-    const cars = await Car.find()
-      .sort({ createdAt: -1 });
+    const cars = await Car.find().sort({ createdAt: -1 });
 
     res.status(200).json(cars);
-
   } catch (error) {
-
     res.status(500).json({
-      message: error.message
+      message: error.message,
     });
-
   }
 };
 
@@ -87,8 +82,8 @@ const createCar = async (req, res) => {
     const car = await Car.create(req.body);
 
     res.status(201).json({
-      message:"Car created successfully",
-      car
+      message: "Car created successfully",
+      car,
     });
   } catch (error) {
     res.status(500).json({
@@ -98,7 +93,7 @@ const createCar = async (req, res) => {
 };
 
 // UPDATE CAR
- const updateCar = async (req, res) => {
+const updateCar = async (req, res) => {
   try {
     const car = await Car.findById(req.params.id);
 
@@ -153,4 +148,4 @@ const deleteCar = async (req, res) => {
   }
 };
 
-export { getCars, getCarById, createCar, updateCar, deleteCar, getAdminCars, };
+export { getCars, getCarById, createCar, updateCar, deleteCar, getAdminCars };

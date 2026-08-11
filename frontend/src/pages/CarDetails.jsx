@@ -2,16 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
-import {
-  FaGasPump,
-  FaCogs,
-  FaCalendarAlt,
-  FaRoad,
-  FaHeart,
-  FaPhone,
-  FaMapMarkerAlt,
-  FaCar,
-} from "react-icons/fa";
+import { FaGasPump,  FaCogs, FaCalendarAlt,  FaRoad, FaHeart, FaPhone, FaMapMarkerAlt, FaCar,} from "react-icons/fa";
+
 
 const CarDetails = () => {
   const { id } = useParams();

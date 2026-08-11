@@ -1,15 +1,4 @@
-import {
-  FaCar,
-  FaUsers,
-  FaDollarSign,
-  FaCalendarCheck,
-  FaEnvelope,
-  FaCog,
-  FaCheckCircle,
-  FaClock,
-  FaTimesCircle,
-} from "react-icons/fa";
-
+import { FaCar, FaUsers, FaDollarSign, FaCalendarCheck, FaEnvelope, FaCog, FaCheckCircle, FaClock, FaTimesCircle,} from "react-icons/fa";
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
@@ -17,22 +6,15 @@ import { useNavigate } from "react-router-dom";
 const Admin = () => {
   const [cars, setCars] = useState([]);
   const [bookings, setBookings] = useState([]);
-
   const [loadingCars, setLoadingCars] = useState(true);
   const [loadingBookings, setLoadingBookings] = useState(true);
 
   const navigate = useNavigate();
-
-  // ==========================================
-  // FETCH CARS
-  // ==========================================
-
+  
   const fetchCars = async () => {
     try {
       setLoadingCars(true);
-
       const { data } = await API.get("/cars/admin/all");
-
       setCars(data);
     } catch (error) {
       console.error("Failed to fetch cars:", error);
@@ -41,16 +23,10 @@ const Admin = () => {
     }
   };
 
-  // ==========================================
-  // FETCH BOOKINGS
-  // ==========================================
-
   const fetchBookings = async () => {
     try {
       setLoadingBookings(true);
-
       const { data } = await API.get("/bookings/admin/all");
-
       setBookings(data);
     } catch (error) {
       console.error("Failed to fetch bookings:", error);
@@ -59,42 +35,25 @@ const Admin = () => {
     }
   };
 
-  // ==========================================
-  // LOAD DATA
-  // ==========================================
-
   useEffect(() => {
     fetchCars();
     fetchBookings();
   }, []);
 
-  // ==========================================
-  // DELETE CAR
-  // ==========================================
-
   const handleDeleteCar = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this vehicle?",
     );
-
     if (!confirmDelete) return;
-
     try {
       await API.delete(`/cars/admin/delete/${id}`);
-
       setCars((prevCars) => prevCars.filter((car) => car._id !== id));
-
       alert("Vehicle deleted successfully.");
     } catch (error) {
       console.error("Delete vehicle error:", error);
-
       alert("Unable to delete vehicle.");
     }
   };
-
-  // ==========================================
-  // BOOKING STATUS
-  // ==========================================
 
   const getBookingStatus = (status) => {
     if (status === "Confirmed") {
@@ -123,10 +82,6 @@ const Admin = () => {
     );
   };
 
-  // ==========================================
-  // LOADING
-  // ==========================================
-
   if (loadingCars && loadingBookings) {
     return (
       <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
@@ -142,36 +97,20 @@ const Admin = () => {
   return (
     <div className="container-fluid bg-light min-vh-100">
       <div className="row">
-        {/* ==========================================
-            SIDEBAR
-        ========================================== */}
 
         <div className="col-md-3 col-lg-2 bg-dark text-white p-4 min-vh-100">
           <h3 className="fw-bold mb-5 text-danger">Admin Panel</h3>
-
           <div className="d-flex flex-column gap-2">
-            {/* MANAGE CARS */}
-
-            <button
-              onClick={() => navigate("/admin/manage-cars")}
-              className="btn btn-outline-light text-start d-flex align-items-center gap-2"
-            >
+            <button onClick={() => navigate("/admin/manage-cars")}
+             className="btn btn-outline-light text-start d-flex align-items-center gap-2" >
               <FaCar />
               Manage Cars
             </button>
-
-            {/* USERS */}
-
             <button
               onClick={() => navigate("/admin/users")}
               className="btn btn-outline-light text-start d-flex align-items-center gap-2"
-            >
-              <FaUsers />
-              Users
+            > <FaUsers />Users
             </button>
-
-            {/* BOOKINGS */}
-
             <button
               onClick={() => navigate("/admin/bookings")}
               className="btn btn-outline-light text-start d-flex align-items-center gap-2"
@@ -184,94 +123,59 @@ const Admin = () => {
                 </span>
               )}
             </button>
-
-            {/* MESSAGES */}
-
             <button
               onClick={() => navigate("/admin/messages")}
-              className="btn btn-outline-light text-start d-flex align-items-center gap-2"
-            >
-              <FaEnvelope />
-              Messages
+              className="btn btn-outline-light text-start d-flex align-items-center gap-2" >
+              <FaEnvelope />  Messages
             </button>
-
-            {/* SETTINGS */}
-
             <button
               onClick={() => navigate("/admin/settings")}
-              className="btn btn-outline-light text-start d-flex align-items-center gap-2"
-            >
-              <FaCog />
-              Settings
+              className="btn btn-outline-light text-start d-flex align-items-center gap-2"  >
+              <FaCog /> Settings
             </button>
           </div>
         </div>
 
-        {/* ==========================================
-            MAIN CONTENT
-        ========================================== */}
-
         <div className="col-md-9 col-lg-10 p-4">
-          {/* HEADER */}
-
           <div className="mb-4">
             <h1 className="fw-bold">Dashboard Overview</h1>
-
             <p className="text-muted">
               Manage your vehicles, customers and bookings.
             </p>
           </div>
-
-          {/* ==========================================
-              STATISTICS
-          ========================================== */}
-
           <div className="row g-4 mb-4">
-            {/* TOTAL CARS */}
-
             <div className="col-md-6 col-xl-3">
               <div className="card border-0 shadow-sm h-100">
                 <div className="card-body p-4">
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <p className="text-muted mb-2">Total Cars</p>
-
                       <h2 className="fw-bold mb-0">{cars.length}</h2>
                     </div>
-
                     <div className="bg-danger bg-opacity-10 text-danger rounded-3 p-3">
                       <FaCar size={22} />
                     </div>
                   </div>
-
                   <small className="text-muted">Vehicles in inventory</small>
                 </div>
               </div>
             </div>
-
-            {/* USERS */}
-
             <div className="col-md-6 col-xl-3">
               <div className="card border-0 shadow-sm h-100">
                 <div className="card-body p-4">
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <p className="text-muted mb-2">Users</p>
-
                       <h2 className="fw-bold mb-0">1,250</h2>
                     </div>
-
                     <div className="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
                       <FaUsers size={22} />
                     </div>
                   </div>
-
                   <small className="text-muted">Registered customers</small>
                 </div>
               </div>
             </div>
-
-            {/* BOOKINGS */}
 
             <div className="col-md-6 col-xl-3">
               <div className="card border-0 shadow-sm h-100">
@@ -279,21 +183,16 @@ const Admin = () => {
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <p className="text-muted mb-2">Bookings</p>
-
                       <h2 className="fw-bold mb-0">{bookings.length}</h2>
                     </div>
-
                     <div className="bg-warning bg-opacity-10 text-warning rounded-3 p-3">
                       <FaCalendarCheck size={22} />
                     </div>
                   </div>
-
                   <small className="text-muted">Test drive requests</small>
                 </div>
               </div>
             </div>
-
-            {/* REVENUE */}
 
             <div className="col-md-6 col-xl-3">
               <div className="card border-0 shadow-sm h-100">
@@ -301,40 +200,30 @@ const Admin = () => {
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <p className="text-muted mb-2">Revenue</p>
-
                       <h2 className="fw-bold mb-0">$850K</h2>
                     </div>
-
                     <div className="bg-success bg-opacity-10 text-success rounded-3 p-3">
                       <FaDollarSign size={22} />
                     </div>
                   </div>
-
                   <small className="text-muted">Total sales revenue</small>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* ==========================================
-              RECENT BOOKINGS
-          ========================================== */}
-
           <div className="card border-0 shadow-sm mb-4">
             <div className="card-body p-4">
               <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
                   <h4 className="fw-bold mb-1">Recent Bookings</h4>
-
                   <p className="text-muted mb-0">
                     Latest customer test drive requests
                   </p>
                 </div>
-
                 <button
                   className="btn btn-outline-danger"
-                  onClick={() => navigate("/admin/bookings")}
-                >
+                  onClick={() => navigate("/admin/bookings")}>
                   View All
                 </button>
               </div>
@@ -369,8 +258,6 @@ const Admin = () => {
                     <tbody>
                       {bookings.slice(0, 5).map((booking) => (
                         <tr key={booking._id}>
-                          {/* CUSTOMER */}
-
                           <td>
                             <div>
                               <strong>
@@ -381,36 +268,23 @@ const Admin = () => {
                                 {booking.customer?.email || "No email"}
                               </div>
                             </div>
-                          </td>
-
-                          {/* CAR */}
-
-                          <td>
+                          </td>                         
+                           <td>
                             <strong>
                               {booking.car?.name || "Unknown Vehicle"}
                             </strong>
-
                             <div className="small text-muted">
                               {booking.car?.brand || ""}
                             </div>
                           </td>
-
-                          {/* DATE */}
-
                           <td>
                             {booking.date
                               ? new Date(booking.date).toLocaleDateString()
                               : "N/A"}
                           </td>
-
-                          {/* PHONE */}
-
                           <td>
                             {booking.customer?.phone || booking.phone || "N/A"}
                           </td>
-
-                          {/* STATUS */}
-
                           <td>{getBookingStatus(booking.status)}</td>
                         </tr>
                       ))}
